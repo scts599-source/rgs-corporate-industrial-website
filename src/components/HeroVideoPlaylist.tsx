@@ -6,39 +6,48 @@ import { CATEGORIES, MACHINES, productPath } from "../data/rgsData";
 import SmartImage from "./SmartImage";
 
 const HEROES = [
-  { title: "AWH CNC", accent: "SERIES", copy: "Advanced CNC solutions for superior precision and unmatched productivity.", image: "awh", link: "/products/awh", video: "https://files.catbox.moe/5omnnx.mp4" },
-  { title: "IG CNC", accent: "SERIES", copy: "High-speed internal grinding engineered for accuracy, repeatability and uptime.", image: "ig", link: "/products/ig", video: "https://files.catbox.moe/wvudjn.mp4" },
-  { title: "UNIVERSAL", accent: "CNC", copy: "Multi-operation grinding for complex components and demanding production.", image: "universal", link: "/products/universal", video: "https://files.catbox.moe/xzcmhi.mp4" },
+  { title: "AWH CNC", accent: "SERIES", copy: "Advanced CNC solutions for superior precision and unmatched productivity.", link: "/products/awh", video: "https://files.catbox.moe/5omnnx.mp4" },
+  { title: "IG CNC", accent: "SERIES", copy: "High-speed internal grinding engineered for accuracy, repeatability and uptime.", link: "/products/ig", video: "https://files.catbox.moe/wvudjn.mp4" },
+  { title: "UNIVERSAL", accent: "CNC", copy: "Multi-operation grinding for complex components and demanding production.", link: "/products/universal", video: "https://files.catbox.moe/xzcmhi.mp4" },
 ];
 
 export default function HeroVideoPlaylist() {
   const [index, setIndex] = useState(0);
   const hero = HEROES[index];
-  const activeImage = MACHINES.find((m) => m.id === hero.image)?.image ?? MACHINES[0].image;
   const next = () => setIndex((index + 1) % HEROES.length);
   const prev = () => setIndex((index - 1 + HEROES.length) % HEROES.length);
+  const nextVideo = HEROES[(index + 1) % HEROES.length].video;
 
   return (
-    <section className="relative h-[700px] sm:h-[720px] lg:h-[760px] w-full overflow-hidden bg-white text-navy pt-[68px]">
+    <section className="relative h-[100svh] min-h-[540px] max-h-[760px] w-full overflow-hidden bg-white text-navy pt-[68px]">
       <div className="absolute inset-x-0 bottom-0 top-[68px] overflow-hidden bg-[#101D35] lg:left-[58%]">
-        <AnimatePresence mode="wait">
-          <motion.div key={hero.video} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }}>
-            <SmartImage image={activeImage} alt="" loading="eager" className="absolute inset-0 w-full h-full object-cover object-center" />
+        <AnimatePresence mode="sync">
+          <motion.div key={hero.video} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
             <video
               key={hero.video}
               autoPlay
               muted
               playsInline
-              preload="metadata"
-              poster={activeImage.src}
+              preload="auto"
               className="absolute inset-0 w-full h-full object-cover object-center"
               aria-hidden="true"
               onEnded={next}
+              onError={next}
             >
               <source src={hero.video} type="video/mp4" />
             </video>
           </motion.div>
         </AnimatePresence>
+        <video
+          key={nextVideo}
+          src={nextVideo}
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+          tabIndex={-1}
+          className="hidden"
+        />
         <div className="absolute inset-0 bg-gradient-to-r from-[#101D35]/15 via-[#101D35]/10 to-[#101D35]/45" />
         <div className="absolute inset-0 lg:hidden" style={{ background: "linear-gradient(90deg, #fff 0%, rgba(255,255,255,.97) 48%, rgba(255,255,255,.82) 76%, rgba(255,255,255,.18) 100%)" }} />
       </div>
