@@ -1,0 +1,142 @@
+import { Link } from "react-router-dom";
+import { Check } from "lucide-react";
+import PageHero from "../components/PageHero";
+import CtaBand from "../components/CtaBand";
+import Reveal, { SectionHead } from "../components/Reveal";
+import SmartImage from "../components/SmartImage";
+import { IMAGES, MACHINES } from "../data/rgsData";
+
+const SERVICES = "Services";
+
+export function RemanufacturingRetrofitting() {
+  const recon = MACHINES.find((m) => m.id === "recon")!;
+  const steps = [
+    ["01", "Audit", "On-site health check, geometry and alignment inspection."],
+    ["02", "Strip & Inspect", "Complete teardown with wear measurement of slideways, spindles and screws."],
+    ["03", "Rebuild", "Hand-scraping, Turcite re-lining, bearing and ball-screw reconditioning."],
+    ["04", "CNC Retrofit", "New drives, motors and Siemens 802D / Fanuc control with electrical upgrade."],
+    ["05", "Test & Handover", "Test grinding on your component and operator training."],
+  ];
+  const machines = ["Studer S45 / S70", "MKL Landis Grinders", "PMT Grinders", "HMT Lathes & Grinders", "Daewoo VMCs"];
+  return (
+    <>
+      <PageHero
+        eyebrow="SERVICES"
+        title="Remanufacturing & Retrofitting"
+        description="Complete mechanical, electrical and electronic rebuilding and CNC retrofitting that returns your machines to OEM-grade accuracy."
+        crumbs={[{ label: SERVICES }, { label: "Remanufacturing & Retrofitting" }]}
+      />
+      <section className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
+          <Reveal>
+            <div className="relative aspect-[4/3] bg-navy overflow-hidden">
+              <SmartImage image={IMAGES.recon} alt="Machine reconditioning" className="w-full h-full object-cover" />
+              <span className="absolute top-0 left-0 h-12 w-12 border-t-2 border-l-2 border-signal" />
+            </div>
+          </Reveal>
+          <div>
+            <SectionHead eyebrow="WHAT WE REBUILD" title="One partner for mechanics, electrics and CNC" />
+            <Reveal delay={0.1}>
+              <p className="mt-5 text-slate-600 leading-relaxed">{recon.summary}</p>
+              <ul className="mt-6 grid sm:grid-cols-2 gap-3">
+                {machines.map((m) => (
+                  <li key={m} className="flex items-center gap-3 text-[15px] text-navy border border-line px-4 py-3">
+                    <Check size={17} strokeWidth={2} className="text-signal shrink-0" />
+                    {m}
+                  </li>
+                ))}
+                <li className="flex items-center gap-3 text-[15px] text-navy border border-line px-4 py-3 sm:col-span-2">
+                  <Check size={17} strokeWidth={2} className="text-signal shrink-0" />
+                  Ball-screw reconditioning of any length
+                </li>
+              </ul>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+      <section className="bg-mist py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+          <SectionHead eyebrow="OUR PROCESS" title="From audit to production in five stages" />
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line">
+            {steps.map(([n, t, d], i) => (
+              <Reveal key={n} delay={i * 0.06} className="bg-white">
+                <div className="p-6 h-full">
+                  <span className="font-mono font-semibold text-xs text-signal">{n}</span>
+                  <h3 className="mt-2 font-heading font-bold text-lg text-navy">{t}</h3>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/contact?machine=recon" className="h-12 px-7 inline-flex items-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors">
+              Enquire about retrofitting →
+            </Link>
+            <Link to="/products/amc" className="h-12 px-7 inline-flex items-center border border-navy text-navy hover:bg-navy hover:text-white font-semibold text-sm rounded-sm transition-colors">
+              AMC &amp; Spares
+            </Link>
+          </div>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  );
+}
+
+export function JobProduction() {
+  const caps = [
+    ["Internal grinding", "ID range 6–120 mm up to 150 mm depth on IG CNC machines."],
+    ["External & angular grinding", "Ø 150–350 mm components on AWH CNC machines with 0.001 mm minimum feed."],
+    ["Universal operations", "Plunge, traverse, internal, angle, face, taper and profile grinding up to Ø 380 mm."],
+    ["Process engineering", "Drawing review, fixturing, wheel selection and cycle-time optimisation."],
+  ];
+  return (
+    <>
+      <PageHero
+        eyebrow="SERVICES"
+        title="Job Production"
+        description="Contract precision grinding on RGS CNC machines, from process study to repeatable production."
+        crumbs={[{ label: SERVICES }, { label: "Job Production" }]}
+      />
+      <section className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <SectionHead
+              eyebrow="PRODUCTION GRINDING"
+              title="Micron-level components, proven cycle times"
+              body="Send us your drawing. Our engineers prove the process on RGS machines, benchmarking against results like 30–32 sec bearing cup grinding cycle times, before you invest in a machine or outsource volume."
+            />
+            <Reveal delay={0.1}>
+              <Link to="/contact" className="mt-7 h-12 px-7 inline-flex items-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors">
+                Send a drawing →
+              </Link>
+            </Reveal>
+          </div>
+          <Reveal delay={0.1}>
+            <div className="relative aspect-[4/3] bg-navy overflow-hidden">
+              <SmartImage image={IMAGES.universal} alt="Production grinding" className="w-full h-full object-cover" />
+              <span className="absolute top-0 left-0 h-12 w-12 border-t-2 border-l-2 border-signal" />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+      <section className="bg-mist py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+          <SectionHead eyebrow="CAPABILITIES" title="What we can grind for you" />
+          <div className="mt-10 grid sm:grid-cols-2 gap-6">
+            {caps.map(([t, d], i) => (
+              <Reveal key={t} delay={i * 0.06}>
+                <div className="h-full bg-white border border-line hover:border-navy transition-colors p-7">
+                  <span className="font-mono font-semibold text-xs text-signal">0{i + 1}</span>
+                  <h3 className="mt-2 font-heading font-bold text-xl text-navy">{t}</h3>
+                  <p className="mt-2 text-slate-600 leading-relaxed">{d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  );
+}
