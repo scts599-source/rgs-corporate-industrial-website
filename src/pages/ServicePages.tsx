@@ -54,6 +54,36 @@ export function RemanufacturingRetrofitting() {
           </div>
         </div>
       </section>
+      <section id="automation" className="bg-white py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <SectionHead
+              eyebrow="AUTOMATION"
+              title="Automation engineered around your grinding process"
+              body="Integrate loading and unloading, in-process gauging and material handling to support consistent, productive grinding cycles."
+            />
+            <Reveal delay={0.1}>
+              <ul className="mt-6 space-y-3 text-[15px] text-slate-600">
+                {["Loader and unloader integration", "Auto gauging and size control", "Conveyor and automation integration"].map((item) => (
+                  <li key={item} className="flex items-center gap-3">
+                    <Check size={17} strokeWidth={2} className="text-signal shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link to="/contact" className="mt-7 h-12 px-7 inline-flex items-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors">
+                Discuss automation →
+              </Link>
+            </Reveal>
+          </div>
+          <Reveal delay={0.1}>
+            <div className="relative aspect-[4/3] bg-navy overflow-hidden">
+              <SmartImage image={IMAGES.awh} alt="CNC grinding machine for automation integration" className="w-full h-full object-cover" />
+              <span className="absolute top-0 left-0 h-12 w-12 border-t-2 border-l-2 border-signal" />
+            </div>
+          </Reveal>
+        </div>
+      </section>
       <section className="bg-mist py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
           <SectionHead eyebrow="OUR PROCESS" title="From audit to production in five stages" />

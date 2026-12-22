@@ -4,7 +4,6 @@ import { Award, Cog, Factory, FlaskConical, Handshake, Users, Wrench } from "luc
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
 import Reveal, { SectionHead } from "../components/Reveal";
-import EngineeringTabs from "../components/EngineeringTabs";
 import ClientMarquee from "../components/ClientMarquee";
 import SmartImage from "../components/SmartImage";
 import { StatStrip } from "../components/LegacySection";
@@ -16,7 +15,7 @@ export function CompanyProfile() {
   const facts = [
     ["Company", "Renuka Grinding Solutions (A Unit of Renuka Engineering Service)"],
     ["Founder", "Mr. B. Ramappa, ex-Mysore Kirloskar Ltd. (MKL)"],
-    ["Team experience", "Grinding specialists with 10–40 years in the field"],
+    ["TEAM EXPERIENCE", "Four Decades of Expertise in Precision CNC Grinding Machine Building."],
     ["R&D", "5 years of dedicated R&D referencing imported machines"],
     ["Registered works", "Bommasandra Industrial Area, Bengaluru – 560099"],
     ["Exhibitions", "IMTEX 2019 · 2023 · 2025 and ENGIMACH 2025"],
@@ -61,7 +60,6 @@ export function CompanyProfile() {
           <StatStrip />
         </div>
       </section>
-      <EngineeringTabs />
       <CtaBand />
     </>
   );

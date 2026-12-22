@@ -111,6 +111,12 @@ export default function Header() {
 
           <div className="flex items-center gap-3">
             <Link
+              to="/products/centreless"
+              className="hidden xl:inline-flex items-center border border-signal bg-signal/5 px-3 py-2 font-mono text-[11px] font-bold tracking-wide text-signal hover:bg-signal hover:text-white transition-colors"
+            >
+              SMT ALLIANCE
+            </Link>
+            <Link
               to="/contact"
               className="hidden sm:inline-flex items-center h-10 px-5 bg-signal hover:bg-red-700 text-white text-[13px] font-semibold rounded-sm transition-colors"
             >
@@ -165,6 +171,12 @@ export default function Header() {
               ))}
               <Link to="/contact" className="py-3.5 border-b border-line font-heading font-bold text-[17px]">
                 Contact Us
+              </Link>
+              <Link
+                to="/products/centreless"
+                className="mt-4 py-3 px-4 border border-signal bg-signal/5 font-mono font-bold text-sm tracking-wide text-signal"
+              >
+                SMT ALLIANCE
               </Link>
               <Link
                 to="/contact"

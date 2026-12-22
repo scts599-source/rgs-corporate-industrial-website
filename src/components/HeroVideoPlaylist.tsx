@@ -6,9 +6,9 @@ import { CATEGORIES, MACHINES, productPath } from "../data/rgsData";
 import SmartImage from "./SmartImage";
 
 const HEROES = [
-  { title: "AWH CNC", accent: "SERIES", copy: "Advanced CNC solutions for superior precision and unmatched productivity.", link: "/products/awh", video: "https://files.catbox.moe/5omnnx.mp4" },
-  { title: "IG CNC", accent: "SERIES", copy: "High-speed internal grinding engineered for accuracy, repeatability and uptime.", link: "/products/ig", video: "https://files.catbox.moe/wvudjn.mp4" },
-  { title: "UNIVERSAL", accent: "CNC", copy: "Multi-operation grinding for complex components and demanding production.", link: "/products/universal", video: "https://files.catbox.moe/xzcmhi.mp4" },
+  { title: "AWH CNC", accent: "SERIES", copy: "Advanced CNC Grinding Solutions for Unmatched Precision, Performance and Productivity.", link: "/products/awh", video: "https://files.catbox.moe/5omnnx.mp4" },
+  { title: "IG CNC", accent: "SERIES", copy: "Advanced CNC Grinding Solutions for Unmatched Precision, Performance and Productivity.", link: "/products/ig", video: "https://files.catbox.moe/wvudjn.mp4" },
+  { title: "UNIVERSAL", accent: "CNC", copy: "Advanced CNC Grinding Solutions for Unmatched Precision, Performance and Productivity.", link: "/products/universal", video: "https://files.catbox.moe/xzcmhi.mp4" },
 ];
 
 export default function HeroVideoPlaylist() {

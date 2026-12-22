@@ -13,7 +13,7 @@ const MACH = [
 const SERV = [
   ["Machine Reconditioning", "/services/remanufacturing-retrofitting"],
   ["CNC Retrofitting", "/services/remanufacturing-retrofitting"],
-  ["Annual Maintenance (AMC)", "/products/amc"],
+  ["Automation", "/services/remanufacturing-retrofitting#automation"],
   ["Job Production", "/services/job-production"],
 ];
 

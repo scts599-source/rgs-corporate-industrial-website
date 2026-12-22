@@ -402,6 +402,7 @@ export const NAV_GROUPS = [
     to: "/services/remanufacturing-retrofitting",
     items: [
       { label: "Remanufacturing & Retrofitting", sub: "", to: "/services/remanufacturing-retrofitting" },
+      { label: "Automation", sub: "", to: "/services/remanufacturing-retrofitting#automation" },
       { label: "Job Production", sub: "", to: "/services/job-production" },
     ],
   },

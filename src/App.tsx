@@ -2,19 +2,24 @@ import { useEffect } from "react";
 import { HashRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import ImtexPopup from "./components/ImtexPopup";
 import Home from "./pages/Home";
 import { ProductDetail, ProductsIndex } from "./pages/ProductPages";
 import { CompanyProfile, Leadership, Testimonials, Timeline } from "./pages/AboutPages";
 import { JobProduction, RemanufacturingRetrofitting } from "./pages/ServicePages";
-import { Certifications, ComponentManufacturing, Exhibition } from "./pages/GalleryPages";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
-  }, [pathname]);
+    if (hash) {
+      window.setTimeout(() => {
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 0);
+    }
+  }, [pathname, hash]);
   return null;
 }
 
@@ -27,6 +32,7 @@ function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <ImtexPopup />
     </div>
   );
 }
@@ -45,9 +51,6 @@ export default function App() {
           <Route path="about/testimonials" element={<Testimonials />} />
           <Route path="services/remanufacturing-retrofitting" element={<RemanufacturingRetrofitting />} />
           <Route path="services/job-production" element={<JobProduction />} />
-          <Route path="gallery/exhibition" element={<Exhibition />} />
-          <Route path="gallery/certifications" element={<Certifications />} />
-          <Route path="gallery/component-manufacturing" element={<ComponentManufacturing />} />
           <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Route>
