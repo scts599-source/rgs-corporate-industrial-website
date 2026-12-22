@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Award, Cog, Factory, FlaskConical, Handshake, Users, Wrench } from "lucide-react";
+import { Award, Factory, Handshake, Users } from "lucide-react";
 import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
 import Reveal, { SectionHead } from "../components/Reveal";
 import ClientMarquee from "../components/ClientMarquee";
-import SmartImage from "../components/SmartImage";
 import { StatStrip } from "../components/LegacySection";
-import { IMAGES, MILESTONES } from "../data/rgsData";
+import { MILESTONES } from "../data/rgsData";
+import { SITE_ASSETS } from "../assets/website";
 
 const ABOUT = "About Us";
 
@@ -39,7 +39,7 @@ export function CompanyProfile() {
                 machines, shaped a range of rigid, repeatable CNC grinders designed for continuous production.
               </p>
               <p className="mt-4 text-slate-600 leading-relaxed">
-                Today RGS builds Angular Wheel Head, Internal and Universal CNC grinders, reconditions and retrofits
+                Today RGS builds Angular Wheel Head, Internal and Plain Wheel Head CNC grinders, reconditions and retrofits
                 machines from Studer to HMT, supports plants through AMC and spares, and offers centreless solutions
                 through its strategic alliance with SMT.
               </p>
@@ -59,6 +59,11 @@ export function CompanyProfile() {
         <div className="mx-auto max-w-[1440px] px-5 lg:px-10 mt-14">
           <StatStrip />
         </div>
+        <div className="mx-auto mt-10 max-w-[1440px] px-5 lg:px-10">
+          <a href={SITE_ASSETS.companyBrochure} download className="inline-flex h-11 items-center border border-navy px-5 text-sm font-semibold text-navy hover:bg-navy hover:text-white transition-colors">
+            Download company brochure
+          </a>
+        </div>
       </section>
       <CtaBand />
     </>
@@ -66,10 +71,10 @@ export function CompanyProfile() {
 }
 
 export function Leadership() {
-  const team = [
-    { icon: FlaskConical, t: "Design & R&D", d: "Engineers who spent five years benchmarking imported machines to shape every RGS platform." },
-    { icon: Cog, t: "Assembly & Scraping", d: "Hand-scraping of Turcite slideways and precision spindle assembly in our Bommasandra works." },
-    { icon: Wrench, t: "Service & Retrofit", d: "Field teams delivering retrofits, reconditioning, AMC and spares across Tier-1 plants." },
+  const leaders = [
+    { name: "Devaraj", role: "Chief Operations Officer", image: SITE_ASSETS.devaraj },
+    { name: "Sridhar Hegde", role: "Design Head", image: SITE_ASSETS.sridhar },
+    { name: "Subramanya Jade", role: "Technical Head", image: SITE_ASSETS.jade },
   ];
   return (
     <>
@@ -83,10 +88,10 @@ export function Leadership() {
         <div className="mx-auto max-w-[1440px] px-5 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <Reveal className="lg:col-span-5">
             <div className="relative aspect-[4/5] bg-navy overflow-hidden flex items-end">
-              <SmartImage image={IMAGES.recon} alt="RGS workshop" className="absolute inset-0 w-full h-full object-cover opacity-70" />
+              <img src={SITE_ASSETS.ramappa} alt="B. Ramappa, Managing Director" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent" />
               <div className="relative p-6">
-                <p className="font-mono font-semibold text-[11px] tracking-widest text-signal">FOUNDER</p>
+                <p className="font-mono font-semibold text-[11px] tracking-widest text-signal">MANAGING DIRECTOR</p>
                 <p className="mt-1 font-heading font-bold text-2xl text-white">Mr. B. Ramappa</p>
                 <p className="text-sm text-white/70">Ex-Mysore Kirloskar Ltd. (MKL)</p>
               </div>
@@ -112,15 +117,17 @@ export function Leadership() {
       </section>
       <section className="bg-mist py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
-          <SectionHead eyebrow="THE TEAM" title="Specialists across every stage of the machine's life" />
-          <div className="mt-10 grid md:grid-cols-3 gap-6">
-            {team.map((t, i) => (
-              <Reveal key={t.t} delay={i * 0.08}>
-                <div className="h-full bg-white border border-line p-7 hover:border-navy transition-colors">
-                  <t.icon size={26} strokeWidth={1.5} className="text-signal" />
-                  <h3 className="mt-5 font-heading font-bold text-xl text-navy">{t.t}</h3>
-                  <p className="mt-2 text-slate-600 text-[15px] leading-relaxed">{t.d}</p>
-                </div>
+          <SectionHead eyebrow="LEADERSHIP TEAM" title="Meet the people leading RGS engineering and operations" />
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {leaders.map((leader, i) => (
+              <Reveal key={leader.name} delay={i * 0.08}>
+                <article className="h-full overflow-hidden border border-line bg-white">
+                  <img src={leader.image} alt={`${leader.name}, ${leader.role}`} className="aspect-[4/3] w-full object-cover object-top" loading="lazy" />
+                  <div className="p-6">
+                    <h3 className="font-heading font-bold text-xl text-navy">{leader.name}</h3>
+                    <p className="mt-1 font-mono text-xs font-semibold tracking-wide text-signal">{leader.role}</p>
+                  </div>
+                </article>
               </Reveal>
             ))}
           </div>
@@ -135,12 +142,12 @@ export function Timeline() {
   const events = [
     { when: "ORIGINS", t: "MKL grinding heritage", d: "Founder Mr. B. Ramappa and RGS specialists build deep grinding-machine expertise at Mysore Kirloskar Ltd." },
     { when: "R&D", t: "Five years of dedicated development", d: "Imported machines used as reference to engineer rigidity, spindle accuracy and CNC control integration." },
-    { when: "PRODUCTION", t: "AWH, IG and Universal CNC series", d: "Angular Wheel Head, Internal and Universal CNC grinders enter production at the Bommasandra works." },
+    { when: "PRODUCTION", t: "AWH, IG and PWH CNC series", d: "Angular Wheel Head, Internal and Plain Wheel Head grinders enter production at the Bommasandra works." },
     { when: "FIELD PROOF", t: "26+ Tier-1 plant retrofits", d: "Retrofits and reconditioning delivered for leading automotive and engineering plants." },
     { when: "2019", t: "IMTEX 2019", d: "RGS exhibits at IMTEX, India's metal-cutting machine tool show." },
     { when: "2023", t: "IMTEX 2023", d: "Returns to IMTEX with an expanded CNC grinding range." },
     { when: "2025", t: "IMTEX 2025 & ENGIMACH 2025", d: "Exhibits at both IMTEX and ENGIMACH in 2025." },
-    { when: "ALLIANCE", t: "Strategic tie-up with SMT", d: "Official alliance with Solitaire Machine Tools Ltd., Vadodara (58 years) for through-feed and in-feed centreless grinding." },
+    { when: "ALLIANCE", t: "Allied with SMT for centreless grinding", d: "RGS is allied with Solitaire Machine Tools Ltd. (SMT), Vadodara, for through-feed and in-feed centreless grinding solutions." },
   ];
   return (
     <>
@@ -179,6 +186,13 @@ export function Timeline() {
 }
 
 export function Testimonials() {
+  const visits = [
+    { name: "Bosch", image: SITE_ASSETS.customerBosch },
+    { name: "Genau Extrusions", image: SITE_ASSETS.customerGenau },
+    { name: "SKF", image: SITE_ASSETS.customerSkf },
+    { name: "Toyota Kirloskar Auto Parts", image: SITE_ASSETS.customerToyota },
+    { name: "Wipro", image: SITE_ASSETS.customerWipro },
+  ];
   const proof = [
     { icon: Factory, k: "30–32 sec", t: "Bearing cup grinding cycle time", d: "A proven benchmark achieved on RGS grinders in production." },
     { icon: Handshake, k: "26+", t: "Tier-1 plant retrofits", d: "Repeat retrofit and AMC relationships with leading manufacturers." },
@@ -227,6 +241,21 @@ export function Testimonials() {
         </div>
       </section>
       <ClientMarquee />
+      <section className="bg-mist py-16 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+          <SectionHead eyebrow="CUSTOMER VISITS" title="On-site with customers" body="Photos from the customer visits supplied with the RGS website materials." />
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visits.map((visit, i) => (
+              <Reveal key={visit.name} delay={i * 0.06}>
+                <figure className="overflow-hidden border border-line bg-white">
+                  <img src={visit.image} alt={`RGS customer visit at ${visit.name}`} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+                  <figcaption className="p-4 font-heading font-bold text-navy">{visit.name}</figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="bg-white py-14">
         <div className="mx-auto max-w-[1440px] px-5 lg:px-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line">
           {MILESTONES.map((m) => (

@@ -1,26 +1,21 @@
+import { SITE_ASSETS } from "../assets/website";
+
 export interface ImgSrc {
   src: string;
   fallback: string;
 }
 
-const U = (id: string, w = 1200) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
-const P = (id: string, name?: string) =>
-  `https://images.pexels.com/photos/${id}/${name ?? `pexels-photo-${id}`}.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200`;
-const DRILL = "drill-milling-milling-machine-drilling";
-
 export const IMAGES: Record<string, ImgSrc> = {
-  awh: { src: P("20607184"), fallback: U("1581092335397") },
-  ig: { src: U("1581092335397"), fallback: P("10406128") },
-  universal: { src: P("8956445"), fallback: U("1581091226825") },
-  centreless: { src: P("50691", `${DRILL}-50691`), fallback: U("1537462715879") },
-  recon: { src: U("1504917595217"), fallback: P("3688262") },
-  amc: { src: U("1530124566582"), fallback: P("48799", `${DRILL}-48799`) },
-  intro: { src: U("1504917595217", 1400), fallback: P("7018175") },
-  engBed: { src: P("48799", `${DRILL}-48799`), fallback: U("1537462715879") },
-  engBearing: { src: P("50691", `${DRILL}-50691`), fallback: U("1581092335397") },
-  engGuide: { src: P("10406128"), fallback: U("1581091226825") },
-  engControls: { src: U("1581092918056"), fallback: P("8956313") },
+  awh: { src: SITE_ASSETS.awhMachine, fallback: SITE_ASSETS.pwhMachine },
+  ig: { src: SITE_ASSETS.igMachine, fallback: SITE_ASSETS.awhMachine },
+  pwh: { src: SITE_ASSETS.pwhMachine, fallback: SITE_ASSETS.awhMachine },
+  centreless: { src: SITE_ASSETS.imtex2025, fallback: SITE_ASSETS.igMachine },
+  recon: { src: SITE_ASSETS.retrofitMkl, fallback: SITE_ASSETS.awhMachine },
+  intro: { src: SITE_ASSETS.pwhMachine, fallback: SITE_ASSETS.awhMachine },
+  engBed: { src: SITE_ASSETS.awhMachine, fallback: SITE_ASSETS.pwhMachine },
+  engBearing: { src: SITE_ASSETS.igSpindle, fallback: SITE_ASSETS.awhDressing },
+  engGuide: { src: SITE_ASSETS.pwhDetail, fallback: SITE_ASSETS.igComponent },
+  engControls: { src: SITE_ASSETS.igMachine, fallback: SITE_ASSETS.pwhMachine },
 };
 
 export interface SpecRow {
@@ -124,55 +119,53 @@ export const MACHINES: Machine[] = [
     ],
   },
   {
-    id: "universal",
-    tag: "UNIVERSAL · 380x900",
-    title: "Universal CNC Grinder",
-    models: "380x900",
+    id: "pwh",
+    tag: "PWH · 200x400",
+    title: "PWH CNC Plain Wheel Head Grinder",
+    models: "PWH 200x400",
     summary:
-      "Multi-operation grinder for plunge, traverse, internal, angle, face, taper and profile grinding on a live-cum-dead swivel workhead.",
-    image: IMAGES.universal,
-    enquiryLabel: "Universal CNC Grinder (380x900)",
+      "Two-axis CNC plain wheel head grinder with 380 mm grinding length, 180 mm maximum grinding diameter and 0.001 mm minimum incremental feed.",
+    image: IMAGES.pwh,
+    enquiryLabel: "PWH CNC Plain Wheel Head Grinder (200x400)",
     specs: [
-      { label: "Operations", value: "Plunge · traverse · internal · angle · face · taper · profile" },
-      { label: "Max. grinding diameter", value: "380 mm" },
-      { label: "Grinding length", value: "900 mm" },
-      { label: "Distance between centres (ABC)", value: "950 mm" },
-      { label: "Wheel diameter", value: "400 mm" },
-      { label: "Internal attachment", value: "18,000 RPM" },
-      { label: "Internal grinding range", value: "15 – 300 mm ID" },
-      { label: "Workhead", value: "Live-cum-dead, swivel 0 – 90°" },
-      { label: "Machine weight", value: "≈ 5,000 kg" },
-      { label: "CNC controls", value: "Fanuc · Siemens · Mitsubishi · Fagor" },
+      { label: "CNC-controlled axes", value: "2" },
+      { label: "Grinding length", value: "380 mm" },
+      { label: "Admit between centres", value: "400 mm" },
+      { label: "Centre height", value: "100 mm" },
+      { label: "Loading height", value: "1,100 mm" },
+      { label: "Maximum grinding diameter", value: "180 mm" },
+      { label: "Maximum component weight", value: "30 kg" },
+      { label: "Grinding wheel", value: "Ø 300 mm × 50 mm" },
+      { label: "Maximum wheel width", value: "50 mm" },
+      { label: "Spindle motor power", value: "5.5 kW" },
+      { label: "Spindle bearing", value: "Hydro-dynamic Microsphere" },
+      { label: "Grinding wheel speed", value: "45 m/sec" },
+      { label: "Diamond dresser", value: "Plate (multi-point)" },
+      { label: "X-axis slide stroke", value: "260 mm" },
+      { label: "Z-axis slide stroke", value: "580 mm" },
+      { label: "Rapid rate", value: "10 m/min" },
+      { label: "Minimum incremental feed", value: "0.001 mm" },
+      { label: "Work spindle speed", value: "50–800 rpm" },
+      { label: "Centre type", value: "WH5 · MT4" },
+      { label: "Tailstock quill diameter", value: "40 mm" },
+      { label: "Tailstock spindle stroke", value: "40 mm" },
+      { label: "Floor area (L × W × H)", value: "2.5 × 1.5 × 1.6 m" },
+      { label: "Maximum machine weight", value: "3,000 kg" },
     ],
-    standard: [
-      "Live-cum-dead centre workhead",
-      "Swivelling wheel head / workhead 0–90°",
-      "Internal grinding attachment (18,000 RPM)",
-      "Wheel flange, balancing arbor & stand",
-      "Diamond dresser",
-      "Coolant system with PBMF filtration",
-    ],
-    optional: [
-      "Steady rest / follower rest",
-      "Auto gauging system",
-      "Additional internal spindle set",
-      "CNC profile dressing",
-      "Oil mist extractor",
-      "Spindle chiller",
-    ],
+    standard: [],
+    optional: [],
   },
   {
     id: "centreless",
     tag: "CENTRELESS · RGS × SMT",
-    title: "Centreless Grinding Solutions (RGS × SMT Alliance)",
+    title: "Centreless Grinding Solutions",
     models: "Through-feed · In-feed",
     summary:
-      "Through-feed and in-feed centreless grinders through RGS's strategic tie-up with SMT (Solitaire Machine Tools Ltd., Vadodara), a 58-year industry leader.",
+      "Through-feed and in-feed centreless grinding solutions, supported by RGS's partnership with SMT (Solitaire Machine Tools Ltd., Vadodara).",
     image: IMAGES.centreless,
-    enquiryLabel: "Centreless Grinding Solutions (RGS × SMT Alliance)",
+    enquiryLabel: "Centreless Grinding Solutions",
     specs: [
       { label: "Partner", value: "SMT – Solitaire Machine Tools Ltd., Vadodara" },
-      { label: "Partner heritage", value: "58 years in grinding machinery" },
       { label: "Process", value: "Through-feed & in-feed centreless grinding" },
       { label: "Sales & application support", value: "RGS, Bengaluru" },
       { label: "Service & spares", value: "RGS engineering team" },
@@ -223,35 +216,6 @@ export const MACHINES: Machine[] = [
       "Auto gauging retrofit",
     ],
   },
-  {
-    id: "amc",
-    tag: "AMC · SPARES",
-    title: "Annual Maintenance (AMC) & Precision Spares",
-    models: "Quarterly PM · Breakdown",
-    summary:
-      "Quarterly preventive maintenance, breakdown support and OEM-grade mechanical, electrical and hydraulic spares against part numbers, samples or drawings.",
-    image: IMAGES.amc,
-    enquiryLabel: "Annual Maintenance (AMC) & Precision Spares",
-    specs: [
-      { label: "Preventive maintenance", value: "Quarterly scheduled visits" },
-      { label: "Breakdown support", value: "Priority engineer response" },
-      { label: "Spares categories", value: "Mechanical · electrical · hydraulic" },
-      { label: "Spares supplied against", value: "Part number · sample · drawing" },
-      { label: "Coverage", value: "RGS and other-make grinding machines" },
-    ],
-    standard: [
-      "Quarterly health check report",
-      "Lubrication & filter service",
-      "Accuracy & alignment verification",
-      "Phone & on-site breakdown support",
-    ],
-    optional: [
-      "Critical spares kit stocking",
-      "Operator & maintenance training",
-      "Spindle exchange programme",
-      "Extended multi-year contracts",
-    ],
-  },
 ];
 
 export const CATEGORIES = [
@@ -271,15 +235,15 @@ export const CATEGORIES = [
   },
   {
     no: "03",
-    title: "Universal CNC",
-    sub: "Multi-Operation Grinder",
-    models: "380x900",
-    image: IMAGES.universal,
+    title: "PWH CNC Series",
+    sub: "Plain Wheel Head Grinder",
+    models: "200x400",
+    image: IMAGES.pwh,
   },
   {
     no: "04",
     title: "Centreless Grinding",
-    sub: "RGS × SMT Strategic Alliance",
+    sub: "Centreless grinding with SMT",
     models: "Through-feed / In-feed",
     image: IMAGES.centreless,
   },
@@ -336,17 +300,16 @@ export const ENG_TABS = [
 ];
 
 export const CLIENTS = [
-  { name: "Moog", logo: "https://i.ibb.co/DDmCHxgq/Moog-Inc-Logo-wine.png" },
-  { name: "Bosch", logo: "https://i.ibb.co/pvZRXQBH/bosch-logo-big.webp" },
-  { name: "Federal-Mogul", logo: "https://i.ibb.co/FqWrkFvJ/logo-federal-mogul-goetze-india-ltd.jpg" },
-  { name: "Customer Logo", logo: "https://i.ibb.co/M562gKtD/images-3.png" },
-  { name: "Customer Logo", logo: "https://i.ibb.co/bRKJYPtk/images-5.jpg" },
-  { name: "Customer Logo", logo: "https://i.ibb.co/QF6vnk5t/images-1.png" },
-  { name: "Customer Logo", logo: "https://i.ibb.co/zHC9gbmb/1765556684391.jpg" },
-  { name: "Customer Logo", logo: "https://i.ibb.co/VpwMHc41/w-Vm-ECNma-Jch-Cfo-NNDeg-Sn-E.jpg" },
-  { name: "Customer Logo", logo: "https://i.ibb.co/Kzw05Bfj/images-3.png" },
-  { name: "Customer Logo", logo: "https://i.ibb.co/QqZydHZ/images-3.jpg" },
-  { name: "Customer Logo", logo: "https://i.ibb.co/Gfy7FS2C/images-2.png" },
+  { name: "Bosch", logo: SITE_ASSETS.clientBosch },
+  { name: "Toyota Kirloskar Auto Parts", logo: SITE_ASSETS.clientTkap },
+  { name: "Toyota Kirloskar Motor", logo: SITE_ASSETS.clientTkml },
+  { name: "Spicer India", logo: SITE_ASSETS.clientSpicer },
+  { name: "Automotive Axles", logo: SITE_ASSETS.clientAutomotiveAxles },
+  { name: "KTTM", logo: SITE_ASSETS.clientKttm },
+  { name: "Megamiles", logo: SITE_ASSETS.clientMegamiles },
+  { name: "Nexteer", logo: SITE_ASSETS.clientNexteer },
+  { name: "VST", logo: SITE_ASSETS.clientVst },
+  { name: "MSL", logo: SITE_ASSETS.clientMsl },
 ];
 
 export const MILESTONES = [
@@ -372,8 +335,8 @@ export const CONTACT = {
 export const productPath = (m: { id: string }) =>
   m.id === "recon" ? "/services/remanufacturing-retrofitting" : `/products/${m.id}`;
 
-/** One product name per hero video, in playback order. */
-export const HERO_SLIDES = ["AWH CNC Series", "IG CNC Series", "Universal CNC"];
+/** Product names displayed in the home-page hero carousel. */
+export const HERO_SLIDES = ["AWH CNC Series", "IG CNC Series", "PWH CNC Series"];
 
 export const NAV_GROUPS = [
   {
@@ -382,8 +345,8 @@ export const NAV_GROUPS = [
     items: [
       { label: "AWH CNC Series", sub: "160x460 · 250x460 · 350x900", to: "/products/awh" },
       { label: "IG CNC Series", sub: "1260 · 1260XL", to: "/products/ig" },
-      { label: "Universal CNC", sub: "380x900", to: "/products/universal" },
-      { label: "Centreless Grinding", sub: "RGS × SMT Alliance", to: "/products/centreless" },
+      { label: "PWH CNC Series", sub: "200x400", to: "/products/pwh" },
+      { label: "Centreless Grinding", sub: "RGS allied with SMT", to: "/products/centreless" },
       { label: "View all products", sub: "", to: "/products" },
     ],
   },

@@ -1,9 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { animate, motion, useInView, useScroll, useTransform } from "framer-motion";
+import { animate, motion, useInView } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { IMAGES, STATS } from "../data/rgsData";
-import SmartImage from "./SmartImage";
+import { STATS } from "../data/rgsData";
 
 export function Counter({ value, decimals, suffix }: { value: number; decimals: number; suffix: string }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -57,41 +56,14 @@ const PILLARS = [
   { k: "01", t: "MKL Heritage", d: "Founded by Mr. B. Ramappa, ex-Mysore Kirloskar Ltd., with specialists carrying 10–40 years of grinding experience." },
   { k: "02", t: "5 Years of R&D", d: "Every RGS platform was benchmarked against imported machines before it reached a customer's shop floor." },
   { k: "03", t: "Tier-1 Footprint", d: "Trusted by leading automotive and engineering plants, with 26+ Tier-1 plant retrofits delivered." },
-  { k: "04", t: "SMT Alliance", d: "Strategic tie-up with Solitaire Machine Tools Ltd., Vadodara (58 years) for centreless grinding." },
+  { k: "04", t: "Centreless Grinding Partnership", d: "RGS is allied with SMT (Solitaire Machine Tools Ltd., Vadodara) for through-feed and in-feed centreless grinding solutions." },
 ];
 
 export default function LegacySection() {
-  const wrap = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: wrap, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-8%", "8%"]);
-
   return (
     <section className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <motion.div
-            ref={wrap}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="relative aspect-[4/3] overflow-hidden bg-navy"
-          >
-            <motion.div style={{ y }} className="absolute -inset-y-[10%] inset-x-0">
-              <SmartImage
-                image={IMAGES.intro}
-                alt="CNC grinding operation with sparks on the shop floor"
-                className="w-full h-full object-cover contrast-110"
-              />
-            </motion.div>
-            <div className="absolute inset-0 bg-gradient-to-tr from-navy/50 to-transparent" />
-            <div className="absolute bottom-4 left-4 bg-navy/85 backdrop-blur-sm border border-white/15 px-4 py-3 rounded-sm">
-              <p className="font-mono font-semibold text-[11px] tracking-widest text-white/60">BOMMASANDRA, BENGALURU</p>
-              <p className="font-heading font-bold text-white text-sm mt-0.5">Assembly &amp; Test Works</p>
-            </div>
-            <span className="absolute top-0 left-0 h-12 w-12 border-t-2 border-l-2 border-signal" />
-          </motion.div>
-
+        <div className="mx-auto max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}

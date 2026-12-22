@@ -8,6 +8,7 @@ import SmartImage from "../components/SmartImage";
 import CtaBand from "../components/CtaBand";
 import Reveal from "../components/Reveal";
 import { CONTACT, MACHINES, productPath } from "../data/rgsData";
+import { SITE_ASSETS } from "../assets/website";
 
 export function ProductsIndex() {
   return (
@@ -15,10 +16,21 @@ export function ProductsIndex() {
       <PageHero
         eyebrow="PRODUCTS"
         title="Precision CNC Grinding Machines & Services"
-        description="Angular wheel head, internal and universal CNC grinders, centreless solutions through our SMT alliance, plus retrofit and AMC support."
+        description="Angular wheel head, internal and plain wheel head CNC grinders, centreless grinding, retrofits and AMC support."
         crumbs={[{ label: "Products" }]}
       />
       <ProductListing showHeading={false} />
+      <section className="bg-mist py-12">
+        <div className="mx-auto max-w-[1100px] px-5 lg:px-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-mono font-semibold text-[11px] tracking-[0.18em] text-signal">PRODUCT CATALOGUE</p>
+            <h2 className="mt-2 font-heading font-bold text-2xl text-navy">Download the Renuka Grinding Solutions brochure</h2>
+          </div>
+          <a href={SITE_ASSETS.companyBrochure} download className="inline-flex h-12 items-center justify-center bg-navy px-6 text-sm font-semibold text-white hover:bg-signal transition-colors">
+            Download company brochure (76 MB PDF)
+          </a>
+        </div>
+      </section>
       <CtaBand />
     </>
   );
@@ -118,7 +130,7 @@ export function ProductDetail() {
             <h2 className="mt-3 font-heading font-bold text-3xl text-navy">{machine.title}</h2>
           </Reveal>
           <div className="mt-8 flex border-b border-line overflow-x-auto">
-            {TABS.map((t) => (
+            {TABS.filter((t) => t.key === "specs" || (t.key === "standard" ? machine.standard.length > 0 : machine.optional.length > 0)).map((t) => (
               <button
                 key={t.key}
                 onClick={() => setTab(t.key)}
@@ -166,6 +178,11 @@ export function ProductDetail() {
             Specifications are indicative and may be tailored to your component. Confirm the exact configuration with RGS
             engineering at quotation stage.
           </p>
+          {machine.id === "pwh" && (
+            <a href={SITE_ASSETS.pwhBrochure} download className="mt-6 inline-flex h-11 items-center border border-navy px-5 text-sm font-semibold text-navy hover:bg-navy hover:text-white transition-colors">
+              Download PWH 200x400 brochure
+            </a>
+          )}
         </div>
       </section>
 
@@ -180,7 +197,7 @@ export function ProductDetail() {
                 className="group border border-line hover:border-navy transition-colors"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-navy">
-                  <SmartImage image={m.image} alt={m.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <SmartImage image={m.image} alt={m.id === "centreless" ? "RGS at IMTEX 2025" : m.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <p className="p-3.5 font-heading font-bold text-sm text-navy group-hover:text-signal transition-colors">
                   {m.title.replace(" (RGS × SMT Alliance)", "")}

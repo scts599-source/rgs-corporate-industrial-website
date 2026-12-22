@@ -1,14 +1,14 @@
 ﻿import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Play } from "lucide-react";
-import { CATEGORIES, MACHINES, productPath } from "../data/rgsData";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { CATEGORIES, IMAGES, MACHINES, productPath } from "../data/rgsData";
 import SmartImage from "./SmartImage";
 
 const HEROES = [
-  { title: "AWH CNC", accent: "SERIES", copy: "Advanced CNC Grinding Solutions for Unmatched Precision, Performance and Productivity.", link: "/products/awh", video: "https://files.catbox.moe/5omnnx.mp4" },
-  { title: "IG CNC", accent: "SERIES", copy: "Advanced CNC Grinding Solutions for Unmatched Precision, Performance and Productivity.", link: "/products/ig", video: "https://files.catbox.moe/wvudjn.mp4" },
-  { title: "UNIVERSAL", accent: "CNC", copy: "Advanced CNC Grinding Solutions for Unmatched Precision, Performance and Productivity.", link: "/products/universal", video: "https://files.catbox.moe/xzcmhi.mp4" },
+  { title: "AWH CNC", accent: "SERIES", copy: "Angular wheel head grinding machines for precise, repeatable production.", link: "/products/awh", image: IMAGES.awh },
+  { title: "IG CNC", accent: "SERIES", copy: "Internal grinding solutions for demanding precision components.", link: "/products/ig", image: IMAGES.ig },
+  { title: "PWH CNC", accent: "SERIES", copy: "Plain wheel head grinding with 0.001 mm minimum incremental feed.", link: "/products/pwh", image: IMAGES.pwh },
 ];
 
 export default function HeroVideoPlaylist() {
@@ -16,43 +16,20 @@ export default function HeroVideoPlaylist() {
   const hero = HEROES[index];
   const next = () => setIndex((index + 1) % HEROES.length);
   const prev = () => setIndex((index - 1 + HEROES.length) % HEROES.length);
-  const nextVideo = HEROES[(index + 1) % HEROES.length].video;
 
   return (
-    <section className="relative h-[100svh] min-h-[540px] max-h-[760px] w-full overflow-hidden bg-white text-navy pt-[68px]">
-      <div className="absolute inset-x-0 bottom-0 top-[68px] overflow-hidden bg-[#101D35] lg:left-[58%]">
+    <section className="relative h-[100svh] min-h-[540px] max-h-[760px] w-full overflow-hidden bg-white text-navy pt-[144px]">
+      <div className="absolute inset-x-0 bottom-0 top-[124px] overflow-hidden bg-[#101D35] lg:left-[58%]">
         <AnimatePresence mode="sync">
-          <motion.div key={hero.video} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-            <video
-              key={hero.video}
-              autoPlay
-              muted
-              playsInline
-              preload="auto"
-              className="absolute inset-0 w-full h-full object-cover object-center"
-              aria-hidden="true"
-              onEnded={next}
-              onError={next}
-            >
-              <source src={hero.video} type="video/mp4" />
-            </video>
+          <motion.div key={hero.title} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
+            <SmartImage image={hero.image} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
           </motion.div>
         </AnimatePresence>
-        <video
-          key={nextVideo}
-          src={nextVideo}
-          muted
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          tabIndex={-1}
-          className="hidden"
-        />
         <div className="absolute inset-0 bg-gradient-to-r from-[#101D35]/15 via-[#101D35]/10 to-[#101D35]/45" />
         <div className="absolute inset-0 lg:hidden" style={{ background: "linear-gradient(90deg, #fff 0%, rgba(255,255,255,.97) 48%, rgba(255,255,255,.82) 76%, rgba(255,255,255,.18) 100%)" }} />
       </div>
 
-      <div className="absolute top-[68px] bottom-0 left-0 w-[62%] hidden lg:block" style={{ clipPath: "polygon(0 0, 86% 0, 100% 100%, 0 100%)", background: "linear-gradient(135deg, #fff 0%, #fff 72%, #eef3f8 72%, #eef3f8 100%)" }} />
+      <div className="absolute top-[124px] bottom-0 left-0 w-[62%] hidden lg:block" style={{ clipPath: "polygon(0 0, 86% 0, 100% 100%, 0 100%)", background: "linear-gradient(135deg, #fff 0%, #fff 72%, #eef3f8 72%, #eef3f8 100%)" }} />
 
       <div className="relative z-10 mx-auto max-w-[1440px] h-full px-5 sm:px-8 lg:px-12 flex items-center pb-36 sm:pb-40">
         <AnimatePresence mode="wait">
@@ -70,10 +47,9 @@ export default function HeroVideoPlaylist() {
               <Link to={hero.link} className="h-12 px-7 inline-flex items-center gap-3 bg-[#E31825] hover:bg-[#c90f1a] text-white text-sm font-bold rounded-md shadow-sm transition-colors">
                 Explore {hero.title.replace(" CNC", "")} Series <ArrowRight size={17} />
               </Link>
-              <button type="button" className="h-12 flex items-center gap-3 text-[#101D35] font-bold text-sm">
-                <span className="w-11 h-11 rounded-full border-2 border-[#8293A8] flex items-center justify-center"><Play size={16} fill="#101D35" /></span>
-                Watch Video
-              </button>
+              <Link to="/gallery/exhibition" className="font-semibold text-sm text-navy underline decoration-signal underline-offset-4">
+                See RGS at IMTEX
+              </Link>
             </div>
           </motion.div>
         </AnimatePresence>

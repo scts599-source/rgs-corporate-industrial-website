@@ -19,7 +19,7 @@ export default function PageHero({
   crumbs: Crumb[];
 }) {
   return (
-    <section className="relative bg-navy text-white pt-[148px] pb-14 lg:pb-20 overflow-hidden">
+    <section className="relative bg-navy text-white pt-[204px] pb-14 lg:pt-[188px] lg:pb-20 overflow-hidden">
       <div className="absolute inset-0 grid-overlay opacity-[0.05] pointer-events-none" />
       <div className="absolute -right-24 top-0 bottom-0 w-1/3 bg-gradient-to-l from-signal/15 to-transparent pointer-events-none" />
       <div className="relative mx-auto max-w-[1440px] px-5 lg:px-10">

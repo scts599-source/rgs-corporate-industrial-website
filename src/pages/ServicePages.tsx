@@ -5,6 +5,7 @@ import CtaBand from "../components/CtaBand";
 import Reveal, { SectionHead } from "../components/Reveal";
 import SmartImage from "../components/SmartImage";
 import { IMAGES, MACHINES } from "../data/rgsData";
+import { SITE_ASSETS } from "../assets/website";
 
 const SERVICES = "Services";
 
@@ -51,6 +52,32 @@ export function RemanufacturingRetrofitting() {
                 </li>
               </ul>
             </Reveal>
+          </div>
+        </div>
+      </section>
+      <section className="bg-mist py-16 lg:py-20">
+        <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+          <SectionHead eyebrow="RETROFIT PROJECTS" title="Selected machine rebuilds" body="Before-and-after photographs from the supplied retrofit project files." />
+          <div className="mt-10 grid md:grid-cols-3 gap-6">
+            {[
+              { title: "Focus CNC turning centre", before: SITE_ASSETS.retrofitFocusBefore, after: SITE_ASSETS.retrofitFocus },
+              { title: "MKL HMC 500", before: SITE_ASSETS.retrofitMklBefore, after: SITE_ASSETS.retrofitMkl },
+              { title: "Studer internal grinder", before: SITE_ASSETS.retrofitStuderBefore, after: SITE_ASSETS.retrofitStuder },
+            ].map((project) => (
+              <article key={project.title} className="overflow-hidden border border-line bg-white">
+                <h3 className="px-5 py-4 font-heading font-bold text-lg text-navy">{project.title}</h3>
+                <div className="grid grid-cols-2 gap-1">
+                  <figure>
+                    <img src={project.before} alt={`${project.title} before retrofit`} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+                    <figcaption className="p-3 font-mono text-[11px] font-semibold text-slate-500">BEFORE</figcaption>
+                  </figure>
+                  <figure>
+                    <img src={project.after} alt={`${project.title} after retrofit`} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+                    <figcaption className="p-3 font-mono text-[11px] font-semibold text-signal">AFTER</figcaption>
+                  </figure>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -102,9 +129,6 @@ export function RemanufacturingRetrofitting() {
             <Link to="/contact?machine=recon" className="h-12 px-7 inline-flex items-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors">
               Enquire about retrofitting →
             </Link>
-            <Link to="/products/amc" className="h-12 px-7 inline-flex items-center border border-navy text-navy hover:bg-navy hover:text-white font-semibold text-sm rounded-sm transition-colors">
-              AMC &amp; Spares
-            </Link>
           </div>
         </div>
       </section>
@@ -117,7 +141,7 @@ export function JobProduction() {
   const caps = [
     ["Internal grinding", "ID range 6–120 mm up to 150 mm depth on IG CNC machines."],
     ["External & angular grinding", "Ø 150–350 mm components on AWH CNC machines with 0.001 mm minimum feed."],
-    ["Universal operations", "Plunge, traverse, internal, angle, face, taper and profile grinding up to Ø 380 mm."],
+    ["PWH plain wheel head grinding", "PWH 200x400 with 380 mm grinding length and up to Ø 180 mm grinding diameter."],
     ["Process engineering", "Drawing review, fixturing, wheel selection and cycle-time optimisation."],
   ];
   return (
@@ -144,7 +168,7 @@ export function JobProduction() {
           </div>
           <Reveal delay={0.1}>
             <div className="relative aspect-[4/3] bg-navy overflow-hidden">
-              <SmartImage image={IMAGES.universal} alt="Production grinding" className="w-full h-full object-cover" />
+              <SmartImage image={IMAGES.pwh} alt="PWH plain wheel head CNC grinder" className="w-full h-full object-cover" />
               <span className="absolute top-0 left-0 h-12 w-12 border-t-2 border-l-2 border-signal" />
             </div>
           </Reveal>

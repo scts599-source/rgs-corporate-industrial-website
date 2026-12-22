@@ -28,7 +28,7 @@ export default function ProductListing({ showHeading = true }: { showHeading?: b
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          {MACHINES.filter((m) => ["awh", "ig", "universal", "centreless"].includes(m.id)).map((m, i) => (
+          {MACHINES.filter((m) => ["awh", "ig", "pwh", "centreless"].includes(m.id)).map((m, i) => (
             <motion.article
               key={m.id}
               initial={{ opacity: 0, y: 28 }}
@@ -40,7 +40,7 @@ export default function ProductListing({ showHeading = true }: { showHeading?: b
               <Link to={productPath(m)} className="relative block aspect-[4/3] overflow-hidden bg-navy" aria-label={m.title}>
                 <SmartImage
                   image={m.image}
-                  alt={m.title}
+                  alt={m.id === "centreless" ? "RGS at IMTEX 2025" : m.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <span className="absolute top-3 left-3 font-mono font-semibold text-[10.5px] tracking-wider bg-navy/90 text-white px-2.5 py-1 rounded-sm max-w-[calc(100%-1.5rem)] truncate">

@@ -3,7 +3,8 @@ import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
 import Reveal, { SectionHead } from "../components/Reveal";
 import SmartImage from "../components/SmartImage";
-import { IMAGES, type ImgSrc } from "../data/rgsData";
+import type { ImgSrc } from "../data/rgsData";
+import { SITE_ASSETS } from "../assets/website";
 import { Link } from "react-router-dom";
 
 const GALLERY = "Gallery";
@@ -26,10 +27,11 @@ function Tile({ image, title, sub, i }: { image: ImgSrc; title: string; sub: str
 
 export function Exhibition() {
   const shows = [
-    { t: "IMTEX 2019", s: "Bengaluru · Exhibitor", img: IMAGES.awh },
-    { t: "IMTEX 2023", s: "Bengaluru · Exhibitor", img: IMAGES.ig },
-    { t: "IMTEX 2025", s: "Bengaluru · Exhibitor", img: IMAGES.universal },
-    { t: "ENGIMACH 2025", s: "Gandhinagar · Exhibitor", img: IMAGES.centreless },
+    { t: "IMTEX 2019", s: "Bengaluru · Exhibition photo", img: { src: SITE_ASSETS.imtex2019, fallback: SITE_ASSETS.imtex2019Detail } },
+    { t: "IMTEX 2019 · RGS team", s: "Bengaluru · Exhibition photo", img: { src: SITE_ASSETS.imtex2019Detail, fallback: SITE_ASSETS.imtex2019 } },
+    { t: "IMTEX 2023", s: "Bengaluru · Exhibition photo", img: { src: SITE_ASSETS.imtex2023, fallback: SITE_ASSETS.imtex2023Detail } },
+    { t: "IMTEX 2023 · RGS team", s: "Bengaluru · Exhibition photo", img: { src: SITE_ASSETS.imtex2023Detail, fallback: SITE_ASSETS.imtex2023 } },
+    { t: "IMTEX 2025", s: "Bengaluru · Exhibition photo", img: { src: SITE_ASSETS.imtex2025, fallback: SITE_ASSETS.imtex2023 } },
   ];
   return (
     <>
@@ -41,7 +43,7 @@ export function Exhibition() {
       />
       <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
-          <SectionHead eyebrow="MILESTONES" title="IMTEX 2019, 2023, 2025 & ENGIMACH 2025" />
+          <SectionHead eyebrow="MILESTONES" title="RGS at IMTEX" body="Exhibition photos from 2019, 2023 and 2025." />
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {shows.map((s, i) => (
               <Tile key={s.t} image={s.img} title={s.t} sub={s.s} i={i} />
@@ -100,12 +102,13 @@ export function Certifications() {
 
 export function ComponentManufacturing() {
   const parts = [
-    { t: "Bearing cups", s: "30–32 sec grinding cycle", img: IMAGES.ig },
-    { t: "Bores & sleeves", s: "Internal grinding Ø 6–120 mm", img: IMAGES.amc },
-    { t: "Taper & angle parts", s: "Universal swivel 0–90°", img: IMAGES.universal },
-    { t: "Shafts & journals", s: "AWH grinding up to Ø 350 mm", img: IMAGES.awh },
-    { t: "Face & profile parts", s: "CNC profile grinding", img: IMAGES.engGuide },
-    { t: "Precision spares", s: "Made to part number or drawing", img: IMAGES.engBearing },
+    { t: "Internal-ground components", s: "Customer-supplied component photo", img: { src: SITE_ASSETS.awhComponent, fallback: SITE_ASSETS.igComponent } },
+    { t: "External-ground components", s: "Customer-supplied component photo", img: { src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.awhComponent } },
+    { t: "PWH components", s: "Plain wheel head · PWH 200x400", img: { src: SITE_ASSETS.pwhComponents, fallback: SITE_ASSETS.pwhDetail } },
+    { t: "PWH machine details", s: "Plain wheel head · PWH 200x400", img: { src: SITE_ASSETS.pwhDetail, fallback: SITE_ASSETS.pwhMachine } },
+    { t: "AWH wheel dressing", s: "Angular wheel head grinder", img: { src: SITE_ASSETS.awhDressing, fallback: SITE_ASSETS.awhMachine } },
+    { t: "IG grinding machine", s: "Internal grinder · IG series", img: { src: SITE_ASSETS.igMachine, fallback: SITE_ASSETS.igSpindle } },
+    { t: "IG wheel spindle", s: "Internal grinding spindle detail", img: { src: SITE_ASSETS.igSpindle, fallback: SITE_ASSETS.igMachine } },
   ];
   return (
     <>

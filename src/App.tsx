@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { HashRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { HashRouter, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import ImtexPopup from "./components/ImtexPopup";
@@ -9,6 +9,7 @@ import { CompanyProfile, Leadership, Testimonials, Timeline } from "./pages/Abou
 import { JobProduction, RemanufacturingRetrofitting } from "./pages/ServicePages";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import { Certifications, ComponentManufacturing, Exhibition } from "./pages/GalleryPages";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -45,12 +46,16 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="products" element={<ProductsIndex />} />
           <Route path="products/:id" element={<ProductDetail />} />
+          <Route path="products/universal" element={<Navigate to="/products/pwh" replace />} />
           <Route path="about/company-profile" element={<CompanyProfile />} />
           <Route path="about/leadership" element={<Leadership />} />
           <Route path="about/timeline" element={<Timeline />} />
           <Route path="about/testimonials" element={<Testimonials />} />
           <Route path="services/remanufacturing-retrofitting" element={<RemanufacturingRetrofitting />} />
           <Route path="services/job-production" element={<JobProduction />} />
+          <Route path="gallery/exhibition" element={<Exhibition />} />
+          <Route path="gallery/certifications" element={<Certifications />} />
+          <Route path="gallery/component-manufacturing" element={<ComponentManufacturing />} />
           <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Route>

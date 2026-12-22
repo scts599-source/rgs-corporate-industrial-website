@@ -1,24 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import Logo from "./Logo";
 import { NAV_GROUPS } from "../data/rgsData";
 
 export default function Header() {
   const { pathname } = useLocation();
-  const isHome = pathname === "/";
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [dd, setDd] = useState<string | null>(null);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -111,12 +102,6 @@ export default function Header() {
 
           <div className="flex items-center gap-3">
             <Link
-              to="/products/centreless"
-              className="hidden xl:inline-flex items-center border border-signal bg-signal/5 px-3 py-2 font-mono text-[11px] font-bold tracking-wide text-signal hover:bg-signal hover:text-white transition-colors"
-            >
-              SMT ALLIANCE
-            </Link>
-            <Link
               to="/contact"
               className="hidden sm:inline-flex items-center h-10 px-5 bg-signal hover:bg-red-700 text-white text-[13px] font-semibold rounded-sm transition-colors"
             >
@@ -133,6 +118,16 @@ export default function Header() {
             </button>
           </div>
         </div>
+      </div>
+      <div
+        role="note"
+        aria-label="SMT partnership announcement"
+        className="flex min-h-10 items-center justify-center bg-navy px-4 py-2 text-center text-[11px] font-medium leading-4 text-white sm:text-xs"
+      >
+        <span>
+          <span className="font-bold text-red-300">RGS is allied with SMT</span>
+          {" "}(Solitaire Machine Tools Ltd.) for centreless grinding solutions.
+        </span>
       </div>
 
       <AnimatePresence>
@@ -171,12 +166,6 @@ export default function Header() {
               ))}
               <Link to="/contact" className="py-3.5 border-b border-line font-heading font-bold text-[17px]">
                 Contact Us
-              </Link>
-              <Link
-                to="/products/centreless"
-                className="mt-4 py-3 px-4 border border-signal bg-signal/5 font-mono font-bold text-sm tracking-wide text-signal"
-              >
-                SMT ALLIANCE
               </Link>
               <Link
                 to="/contact"
