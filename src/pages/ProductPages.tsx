@@ -127,7 +127,7 @@ export function ProductDetail() {
               />
             </div>
             {gallery.length > 1 && (
-              <div className="grid shrink-0 grid-cols-3 gap-3 lg:w-[76px] lg:grid-cols-1">
+              <div className="grid shrink-0 grid-cols-3 gap-3 lg:w-[76px] lg:grid-cols-1 lg:self-start">
                 {gallery.map((image, index) => (
                   <button
                     key={`${machine.id}-image-${index}`}
