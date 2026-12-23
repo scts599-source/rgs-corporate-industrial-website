@@ -95,7 +95,6 @@ export const MACHINES: Machine[] = [
     gallery: [
       IMAGES.ig,
       { src: SITE_ASSETS.igSpindle, fallback: SITE_ASSETS.igMachine },
-      { src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.igMachine },
     ],
     enquiryLabel: "IG CNC Internal Grinder (1260 / 1260XL)",
     specs: [
@@ -139,8 +138,7 @@ export const MACHINES: Machine[] = [
     image: IMAGES.pwh,
     gallery: [
       IMAGES.pwh,
-      { src: SITE_ASSETS.pwhDetail, fallback: SITE_ASSETS.pwhMachine },
-      { src: SITE_ASSETS.pwhComponents, fallback: SITE_ASSETS.pwhMachine },
+      { src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.pwhMachine },
     ],
     enquiryLabel: "PWH CNC Plain Wheel Head Grinder (200x400)",
     specs: [
