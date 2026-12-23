@@ -22,7 +22,7 @@ export default function HeroVideoPlaylist() {
       <div className="absolute inset-x-0 bottom-0 top-[124px] overflow-hidden bg-[#101D35] lg:left-[58%]">
         <AnimatePresence mode="sync">
           <motion.div key={hero.title} className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-            <SmartImage image={hero.image} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
+            <SmartImage image={hero.image} alt="" className="absolute inset-0 h-full w-full object-contain object-center" />
           </motion.div>
         </AnimatePresence>
         <div className="absolute inset-0 bg-gradient-to-r from-[#101D35]/15 via-[#101D35]/10 to-[#101D35]/45" />
