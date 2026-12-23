@@ -15,7 +15,7 @@ export default function Contact() {
       <PageHero
         eyebrow="CONTACT US"
         title="Talk to RGS Engineering"
-        description="Send a drawing, request a cycle-time study, or ask about a machine, retrofit or AMC."
+        description="Tell us about your component, production goals or machine requirement and our engineering team will be in touch."
         crumbs={[{ label: "Contact Us" }]}
       />
       <ContactBand selected={selected} onClear={() => setParams({})} />

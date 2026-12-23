@@ -1,60 +1,10 @@
-import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { animate, motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { STATS } from "../data/rgsData";
-
-export function Counter({ value, decimals, suffix }: { value: number; decimals: number; suffix: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
-  const fmt = (v: number) =>
-    v.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + suffix;
-
-  useEffect(() => {
-    if (!inView || !ref.current) return;
-    const el = ref.current;
-    const controls = animate(0, value, {
-      duration: 2,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => {
-        el.textContent = fmt(v);
-      },
-    });
-    return () => controls.stop();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, value, decimals, suffix]);
-
-  return <span ref={ref}>{fmt(0)}</span>;
-}
-
-export function StatStrip() {
-  return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 border border-line">
-      {STATS.map((s, i) => (
-        <motion.div
-          key={s.label}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6, delay: i * 0.08 }}
-          className={`p-6 lg:p-8 bg-mist border-line ${i % 2 === 0 ? "border-r" : ""} ${
-            i < 2 ? "border-b lg:border-b-0" : ""
-          } ${i < 3 ? "lg:border-r" : "lg:border-r-0"}`}
-        >
-          <div className="font-mono font-semibold text-[26px] sm:text-3xl lg:text-4xl text-navy tracking-tight break-words">
-            <Counter value={s.value} decimals={s.decimals} suffix={s.suffix} />
-          </div>
-          <div className="mt-2 h-[2px] w-8 bg-signal" />
-          <p className="mt-3 text-[12.5px] sm:text-sm text-slate-600 font-medium">{s.label}</p>
-        </motion.div>
-      ))}
-    </div>
-  );
-}
 
 const PILLARS = [
   { k: "01", t: "MKL Heritage", d: "Founded by Mr. B. Ramappa, ex-Mysore Kirloskar Ltd., with specialists carrying 10–40 years of grinding experience." },
-  { k: "02", t: "5 Years of R&D", d: "Every RGS platform was benchmarked against imported machines before it reached a customer's shop floor." },
+  { k: "02", t: "Dedicated After-Sales Support", d: "Our commitment goes beyond machine delivery, with responsive technical assistance, maintenance support, and reliable service to keep your operations running smoothly." },
   { k: "03", t: "Tier-1 Footprint", d: "Trusted by leading automotive and engineering plants, with 26+ Tier-1 plant retrofits delivered." },
   { k: "04", t: "Centreless Grinding Partnership", d: "RGS is allied with SMT (Solitaire Machine Tools Ltd., Vadodara) for through-feed and in-feed centreless grinding solutions." },
 ];
@@ -109,10 +59,6 @@ export default function LegacySection() {
               <p className="mt-2 text-sm text-slate-600 leading-relaxed">{p.d}</p>
             </motion.div>
           ))}
-        </div>
-
-        <div className="mt-10">
-          <StatStrip />
         </div>
       </div>
     </section>

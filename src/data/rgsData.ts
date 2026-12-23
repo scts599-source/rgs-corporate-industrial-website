@@ -9,7 +9,7 @@ export const IMAGES: Record<string, ImgSrc> = {
   awh: { src: SITE_ASSETS.awhMachine, fallback: SITE_ASSETS.pwhMachine },
   ig: { src: SITE_ASSETS.igMachine, fallback: SITE_ASSETS.awhMachine },
   pwh: { src: SITE_ASSETS.pwhMachine, fallback: SITE_ASSETS.awhMachine },
-  centreless: { src: SITE_ASSETS.imtex2025, fallback: SITE_ASSETS.igMachine },
+  centreless: { src: SITE_ASSETS.centrelessCutout, fallback: SITE_ASSETS.imtex2025 },
   recon: { src: SITE_ASSETS.retrofitMkl, fallback: SITE_ASSETS.awhMachine },
   intro: { src: SITE_ASSETS.pwhMachine, fallback: SITE_ASSETS.awhMachine },
   engBed: { src: SITE_ASSETS.awhMachine, fallback: SITE_ASSETS.pwhMachine },
@@ -30,6 +30,7 @@ export interface Machine {
   models: string;
   summary: string;
   image: ImgSrc;
+  gallery?: ImgSrc[];
   enquiryLabel: string;
   specs: SpecRow[];
   standard: string[];
@@ -45,6 +46,11 @@ export const MACHINES: Machine[] = [
     summary:
       "2-axis CNC Angular Wheel Head grinder with Hydro-Dynamic Microsphere spindle and 0.001 mm minimum feed for high-volume bearing and auto components.",
     image: IMAGES.awh,
+    gallery: [
+      IMAGES.awh,
+      { src: SITE_ASSETS.awhDressing, fallback: SITE_ASSETS.awhMachine },
+      { src: SITE_ASSETS.awhComponent, fallback: SITE_ASSETS.awhMachine },
+    ],
     enquiryLabel: "AWH CNC Grinder (160x460 / 250x460 / 350x900)",
     specs: [
       { label: "Machine type", value: "2-axis CNC Angular Wheel Head Grinder" },
@@ -86,6 +92,11 @@ export const MACHINES: Machine[] = [
     summary:
       "2-axis CNC Internal Grinder with belt or high-frequency spindle up to 105,000 RPM for ID ranges of 6–120 mm on M & V guideways.",
     image: IMAGES.ig,
+    gallery: [
+      IMAGES.ig,
+      { src: SITE_ASSETS.igSpindle, fallback: SITE_ASSETS.igMachine },
+      { src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.igMachine },
+    ],
     enquiryLabel: "IG CNC Internal Grinder (1260 / 1260XL)",
     specs: [
       { label: "Machine type", value: "2-axis CNC Internal Grinder" },
@@ -126,6 +137,11 @@ export const MACHINES: Machine[] = [
     summary:
       "Two-axis CNC plain wheel head grinder with 380 mm grinding length, 180 mm maximum grinding diameter and 0.001 mm minimum incremental feed.",
     image: IMAGES.pwh,
+    gallery: [
+      IMAGES.pwh,
+      { src: SITE_ASSETS.pwhDetail, fallback: SITE_ASSETS.pwhMachine },
+      { src: SITE_ASSETS.pwhComponents, fallback: SITE_ASSETS.pwhMachine },
+    ],
     enquiryLabel: "PWH CNC Plain Wheel Head Grinder (200x400)",
     specs: [
       { label: "CNC-controlled axes", value: "2" },
@@ -163,6 +179,7 @@ export const MACHINES: Machine[] = [
     summary:
       "Through-feed and in-feed centreless grinding solutions, supported by RGS's partnership with SMT (Solitaire Machine Tools Ltd., Vadodara).",
     image: IMAGES.centreless,
+    gallery: [IMAGES.centreless],
     enquiryLabel: "Centreless Grinding Solutions",
     specs: [
       { label: "Partner", value: "SMT – Solitaire Machine Tools Ltd., Vadodara" },
@@ -192,6 +209,11 @@ export const MACHINES: Machine[] = [
     summary:
       "Complete mechanical, electrical and electronic rebuild with Siemens 802D / Fanuc CNC retrofit for Studer, MKL Landis, PMT, HMT and Daewoo machines.",
     image: IMAGES.recon,
+    gallery: [
+      IMAGES.recon,
+      { src: SITE_ASSETS.retrofitFocus, fallback: SITE_ASSETS.retrofitMkl },
+      { src: SITE_ASSETS.retrofitStuder, fallback: SITE_ASSETS.retrofitMkl },
+    ],
     enquiryLabel: "Reconditioning & CNC Retrofitting",
     specs: [
       { label: "Scope", value: "Mechanical, electrical & electronic rebuilding" },
@@ -247,13 +269,6 @@ export const CATEGORIES = [
     models: "Through-feed / In-feed",
     image: IMAGES.centreless,
   },
-];
-
-export const STATS = [
-  { value: 22, suffix: "+", decimals: 0, label: "Years Grinding Expertise" },
-  { value: 0.001, suffix: " mm", decimals: 3, label: "Min. Incremental Feed" },
-  { value: 105000, suffix: "", decimals: 0, label: "Max HF Spindle RPM" },
-  { value: 26, suffix: "+", decimals: 0, label: "Tier-1 Plant Retrofits" },
 ];
 
 export const ENG_TABS = [

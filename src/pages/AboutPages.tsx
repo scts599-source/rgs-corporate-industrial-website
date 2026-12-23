@@ -5,7 +5,6 @@ import PageHero from "../components/PageHero";
 import CtaBand from "../components/CtaBand";
 import Reveal, { SectionHead } from "../components/Reveal";
 import ClientMarquee from "../components/ClientMarquee";
-import { StatStrip } from "../components/LegacySection";
 import { MILESTONES } from "../data/rgsData";
 import { SITE_ASSETS } from "../assets/website";
 
@@ -35,7 +34,7 @@ export function CompanyProfile() {
             <Reveal delay={0.1}>
               <p className="mt-6 text-slate-600 leading-relaxed">
                 RGS was founded by Mr. B. Ramappa, formerly of Mysore Kirloskar Ltd. (MKL), with a core team of grinding
-                specialists carrying 10 to 40 years of experience. Five years of dedicated R&amp;D, referencing imported
+                specialists carrying 54 years of experience. Five years of dedicated R&amp;D, referencing imported
                 machines, shaped a range of rigid, repeatable CNC grinders designed for continuous production.
               </p>
               <p className="mt-4 text-slate-600 leading-relaxed">
@@ -55,9 +54,6 @@ export function CompanyProfile() {
               ))}
             </dl>
           </Reveal>
-        </div>
-        <div className="mx-auto max-w-[1440px] px-5 lg:px-10 mt-14">
-          <StatStrip />
         </div>
         <div className="mx-auto mt-10 max-w-[1440px] px-5 lg:px-10">
           <a href={SITE_ASSETS.companyBrochure} download className="inline-flex h-11 items-center border border-navy px-5 text-sm font-semibold text-navy hover:bg-navy hover:text-white transition-colors">

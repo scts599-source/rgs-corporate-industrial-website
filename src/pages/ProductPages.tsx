@@ -47,11 +47,13 @@ export function ProductDetail() {
   const { id } = useParams();
   const [params] = useSearchParams();
   const [tab, setTab] = useState<TabKey>("specs");
+  const [activeImage, setActiveImage] = useState(0);
   const specsRef = useRef<HTMLDivElement>(null);
   const machine = MACHINES.find((m) => m.id === id);
 
   useEffect(() => {
     setTab("specs");
+    setActiveImage(0);
   }, [id]);
 
   useEffect(() => {
@@ -66,6 +68,8 @@ export function ProductDetail() {
 
   const others = MACHINES.filter((m) => m.id !== machine.id);
   const list = tab === "standard" ? machine.standard : machine.optional;
+  const gallery = machine.gallery?.length ? machine.gallery : [machine.image];
+  const selectedImage = gallery[activeImage] ?? gallery[0];
 
   return (
     <>
@@ -77,27 +81,12 @@ export function ProductDetail() {
 
       <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-[1440px] px-5 lg:px-10 grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          <Reveal>
-            <div className="relative aspect-[4/3] overflow-hidden bg-navy">
-              <SmartImage image={machine.image} alt={machine.title} loading="eager" className="w-full h-full object-cover" />
-              <span className="absolute top-0 left-0 h-12 w-12 border-t-2 border-l-2 border-signal" />
-            </div>
-          </Reveal>
           <Reveal delay={0.1}>
             <p className="font-mono font-semibold text-[11px] tracking-[0.18em] text-tech">{machine.models}</p>
             <h2 className="mt-3 font-heading font-bold text-3xl lg:text-4xl leading-tight text-navy">{machine.title}</h2>
             <p className="mt-5 text-slate-600 leading-relaxed text-[16px]">{machine.summary}</p>
 
-            <div className="mt-7 grid grid-cols-2 gap-px bg-line border border-line">
-              {machine.specs.slice(0, 4).map((s) => (
-                <div key={s.label} className="bg-mist p-4">
-                  <p className="text-[11.5px] text-slate-500 font-medium">{s.label}</p>
-                  <p className="mt-1 font-mono font-semibold text-[13px] text-navy break-words">{s.value}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+            <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
               <Link
                 to={`/contact?machine=${machine.id}`}
                 className="h-12 px-7 inline-flex items-center justify-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors"
@@ -119,6 +108,40 @@ export function ProductDetail() {
                 <Phone size={17} strokeWidth={1.5} /> Call
               </a>
             </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="relative aspect-[4/3] overflow-hidden border border-line bg-mist">
+              <SmartImage
+                image={selectedImage}
+                alt={`${machine.title} product image ${activeImage + 1}`}
+                loading="eager"
+                className="w-full h-full object-contain"
+              />
+              <span className="absolute top-0 left-0 h-12 w-12 border-t-2 border-l-2 border-signal" />
+            </div>
+            {gallery.length > 1 && (
+              <div className="mt-3 grid grid-cols-3 sm:grid-cols-4 gap-3">
+                {gallery.map((image, index) => (
+                  <button
+                    key={`${machine.id}-image-${index}`}
+                    type="button"
+                    onClick={() => setActiveImage(index)}
+                    aria-label={`View image ${index + 1} of ${gallery.length} for ${machine.title}`}
+                    aria-pressed={activeImage === index}
+                    className={`aspect-[4/3] overflow-hidden border bg-mist transition-colors ${
+                      activeImage === index ? "border-signal" : "border-line hover:border-navy"
+                    }`}
+                  >
+                    <SmartImage
+                      image={image}
+                      alt=""
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </Reveal>
         </div>
       </section>

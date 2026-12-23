@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { ImgSrc } from "../data/rgsData";
 
 interface Props {
@@ -12,6 +12,11 @@ interface Props {
 export default function SmartImage({ image, alt, className = "", loading = "lazy" }: Props) {
   const [src, setSrc] = useState(image.src);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setSrc(image.src);
+    setFailed(false);
+  }, [image.src, image.fallback]);
 
   return (
     <img
