@@ -73,20 +73,27 @@ export function ProductDetail() {
 
   return (
     <>
-      <PageHero
-        eyebrow={machine.tag}
-        title={machine.title}
-        crumbs={[{ label: "Products", to: "/products" }, { label: machine.title }]}
-      />
+      <section className="bg-white pb-12 pt-[132px] lg:pb-16 lg:pt-[140px]">
+        <div className="mx-auto max-w-[1280px] px-5 lg:px-10 grid lg:grid-cols-2 gap-8 lg:gap-14 items-center">
+          <div>
+            <p className="font-mono font-semibold text-[11px] tracking-[0.18em] text-signal">{machine.tag}</p>
+            <h1 className="mt-2 font-heading font-bold text-3xl lg:text-[42px] leading-tight text-navy">{machine.title}</h1>
+            <span className="mt-4 inline-flex rounded-full border border-signal px-5 py-2 font-mono text-xs font-medium text-signal">
+              {machine.models}
+            </span>
+            <div className="my-6 border-t border-line" />
+            <h2 className="font-heading font-bold text-2xl text-navy">Product Description</h2>
+            <p className="mt-3 text-slate-600 leading-relaxed">{machine.summary}</p>
+            <ul className="mt-4 space-y-2.5">
+              {machine.specs.slice(0, 4).map((spec) => (
+                <li key={spec.label} className="flex gap-2.5 text-sm leading-relaxed text-slate-600">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
+                  <span><strong className="font-semibold text-navy">{spec.label}:</strong> {spec.value}</span>
+                </li>
+              ))}
+            </ul>
 
-      <section className="bg-white py-14 lg:py-20">
-        <div className="mx-auto max-w-[1440px] px-5 lg:px-10 grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
-          <Reveal delay={0.1}>
-            <p className="font-mono font-semibold text-[11px] tracking-[0.18em] text-tech">{machine.models}</p>
-            <h2 className="mt-3 font-heading font-bold text-3xl lg:text-4xl leading-tight text-navy">{machine.title}</h2>
-            <p className="mt-5 text-slate-600 leading-relaxed text-[16px]">{machine.summary}</p>
-
-            <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3">
+            <div className="mt-6 flex flex-col sm:flex-row flex-wrap gap-3">
               <Link
                 to={`/contact?machine=${machine.id}`}
                 className="h-12 px-7 inline-flex items-center justify-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors"
@@ -108,20 +115,19 @@ export function ProductDetail() {
                 <Phone size={17} strokeWidth={1.5} /> Call
               </a>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.1}>
-            <div className="relative aspect-[4/3] overflow-hidden border border-line bg-mist">
+          <div className="flex flex-col gap-3 lg:flex-row">
+            <div className="relative aspect-[4/3] min-w-0 flex-1 overflow-hidden rounded-xl bg-mist">
               <SmartImage
                 image={selectedImage}
                 alt={`${machine.title} product image ${activeImage + 1}`}
                 loading="eager"
-                className="w-full h-full object-contain"
+                className="h-full w-full object-contain p-5 sm:p-8"
               />
-              <span className="absolute top-0 left-0 h-12 w-12 border-t-2 border-l-2 border-signal" />
             </div>
             {gallery.length > 1 && (
-              <div className="mt-3 grid grid-cols-3 sm:grid-cols-4 gap-3">
+              <div className="grid shrink-0 grid-cols-3 gap-3 lg:w-[76px] lg:grid-cols-1">
                 {gallery.map((image, index) => (
                   <button
                     key={`${machine.id}-image-${index}`}
@@ -129,20 +135,20 @@ export function ProductDetail() {
                     onClick={() => setActiveImage(index)}
                     aria-label={`View image ${index + 1} of ${gallery.length} for ${machine.title}`}
                     aria-pressed={activeImage === index}
-                    className={`aspect-[4/3] overflow-hidden border bg-mist transition-colors ${
+                    className={`aspect-square overflow-hidden rounded-lg border bg-mist p-1 transition-colors ${
                       activeImage === index ? "border-signal" : "border-line hover:border-navy"
                     }`}
                   >
                     <SmartImage
                       image={image}
                       alt=""
-                      className="w-full h-full object-cover"
+                      className="h-full w-full object-contain"
                     />
                   </button>
                 ))}
               </div>
             )}
-          </Reveal>
+          </div>
         </div>
       </section>
 
@@ -219,8 +225,8 @@ export function ProductDetail() {
                 to={productPath(m)}
                 className="group border border-line hover:border-navy transition-colors"
               >
-                <div className="aspect-[4/3] overflow-hidden bg-navy">
-                  <SmartImage image={m.image} alt={m.id === "centreless" ? "RGS at IMTEX 2025" : m.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="aspect-[4/3] overflow-hidden bg-mist">
+                  <SmartImage image={m.image} alt={m.id === "centreless" ? "Centreless grinding machine" : m.title} className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <p className="p-3.5 font-heading font-bold text-sm text-navy group-hover:text-signal transition-colors">
                   {m.title.replace(" (RGS × SMT Alliance)", "")}

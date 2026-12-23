@@ -24,7 +24,7 @@ export default function SmartImage({ image, alt, className = "", loading = "lazy
       alt={alt}
       loading={loading}
       decoding="async"
-      className={`bg-steel ${className}`}
+      className={className}
       onError={() => {
         if (src !== image.fallback) setSrc(image.fallback);
         else setFailed(true);

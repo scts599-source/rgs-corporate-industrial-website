@@ -37,11 +37,11 @@ export default function ProductListing({ showHeading = true }: { showHeading?: b
               transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="group flex flex-col bg-white border border-line hover:border-navy transition-colors"
             >
-              <Link to={productPath(m)} className="relative block aspect-[4/3] overflow-hidden bg-navy" aria-label={m.title}>
+              <Link to={productPath(m)} className="relative block aspect-[4/3] overflow-hidden bg-mist" aria-label={m.title}>
                 <SmartImage
                   image={m.image}
                   alt={m.id === "centreless" ? "RGS at IMTEX 2025" : m.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-contain p-5 transition-transform duration-700 group-hover:scale-105"
                 />
                 <span className="absolute top-3 left-3 font-mono font-semibold text-[10.5px] tracking-wider bg-navy/90 text-white px-2.5 py-1 rounded-sm max-w-[calc(100%-1.5rem)] truncate">
                   {m.tag}
