@@ -202,7 +202,7 @@ export const MACHINES: Machine[] = [
   {
     id: "recon",
     tag: "RETROFIT · RECONDITIONING",
-    title: "Reconditioning & CNC Retrofitting",
+    title: "Reconditioning & Retrofitting",
     models: "Siemens 802D · Fanuc",
     summary:
       "Complete mechanical, electrical and electronic rebuild with Siemens 802D / Fanuc CNC retrofit for Studer, MKL Landis, PMT, HMT and Daewoo machines.",

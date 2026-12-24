@@ -9,7 +9,7 @@ import { SITE_ASSETS } from "../assets/website";
 
 const SERVICES = "Services";
 
-export function RemanufacturingRetrofitting() {
+export function ReconditioningRetrofitting() {
   const recon = MACHINES.find((m) => m.id === "recon")!;
   const steps = [
     ["01", "Audit", "On-site health check, geometry and alignment inspection."],

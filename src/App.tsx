@@ -6,7 +6,7 @@ import ImtexPopup from "./components/ImtexPopup";
 import Home from "./pages/Home";
 import { ProductDetail, ProductsIndex } from "./pages/ProductPages";
 import { CompanyProfile, Leadership, Testimonials, Timeline } from "./pages/AboutPages";
-import { Automation, JobProduction, RemanufacturingRetrofitting } from "./pages/ServicePages";
+import { Automation, JobProduction, ReconditioningRetrofitting } from "./pages/ServicePages";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import { Certifications, ComponentManufacturing, Exhibition } from "./pages/GalleryPages";
@@ -51,7 +51,7 @@ export default function App() {
           <Route path="about/leadership" element={<Leadership />} />
           <Route path="about/timeline" element={<Timeline />} />
           <Route path="about/testimonials" element={<Testimonials />} />
-          <Route path="services/reconditioning-retrofitting" element={<RemanufacturingRetrofitting />} />
+          <Route path="services/reconditioning-retrofitting" element={<ReconditioningRetrofitting />} />
           <Route path="services/remanufacturing-retrofitting" element={<Navigate to="/services/reconditioning-retrofitting" replace />} />
           <Route path="services/automation" element={<Automation />} />
           <Route path="services/job-production" element={<JobProduction />} />
