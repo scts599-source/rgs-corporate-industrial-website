@@ -4,9 +4,11 @@ import { CONTACT, MACHINES } from "../data/rgsData";
 
 export default function ContactBand({
   selected,
+  requestDocuments,
   onClear,
 }: {
   selected: string | null;
+  requestDocuments: boolean;
   onClear: () => void;
 }) {
   const selectedId = MACHINES.find((machine) => machine.enquiryLabel === selected)?.id ?? "";
@@ -20,7 +22,7 @@ export default function ContactBand({
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
     const productName = MACHINES.find((machine) => machine.id === product)?.enquiryLabel ?? "General enquiry";
-    const subject = `Enquiry: ${productName}`;
+    const subject = requestDocuments ? "Request certificates and quality documents" : `Enquiry: ${productName}`;
     const body = [
       `Name: ${formData.get("firstName")} ${formData.get("lastName")}`,
       `Email: ${formData.get("email")}`,
@@ -31,7 +33,11 @@ export default function ContactBand({
       formData.get("message"),
     ].join("\n");
 
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(
+      `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
   };
 
   return (
@@ -93,8 +99,12 @@ export default function ContactBand({
         </div>
 
         <div className="rounded-xl border border-white/20 bg-white p-5 text-navy shadow-2xl sm:p-7 lg:p-8">
-          <p className="font-mono font-semibold text-[11px] tracking-[0.18em] text-tech">PRODUCT &amp; SERVICE ENQUIRY</p>
-          <h2 className="mt-1.5 font-heading text-2xl font-bold text-navy">Send us an enquiry</h2>
+          <p className="font-mono font-semibold text-[11px] tracking-[0.18em] text-tech">
+            {requestDocuments ? "QUALITY DOCUMENT REQUEST" : "PRODUCT & SERVICE ENQUIRY"}
+          </p>
+          <h2 className="mt-1.5 font-heading text-2xl font-bold text-navy">
+            {requestDocuments ? "Request certificates and quality documents" : "Send us an enquiry"}
+          </h2>
 
           <form onSubmit={handleSubmit} className="mt-4 grid grid-cols-2 gap-x-3 gap-y-3 sm:gap-x-4">
             <label className="block text-sm font-medium text-navy">
@@ -126,11 +136,12 @@ export default function ContactBand({
               />
             </label>
             <label className="block text-sm font-medium text-navy">
-              Phone
+              Phone <span className="text-signal">*</span>
               <input
                 name="phone"
                 type="tel"
                 autoComplete="tel"
+                required
                 className="mt-1 h-10 w-full rounded-md border border-line bg-white px-3 text-sm text-navy outline-none focus:border-tech"
               />
             </label>
@@ -168,6 +179,11 @@ export default function ContactBand({
                 name="message"
                 required
                 rows={2}
+                defaultValue={
+                  requestDocuments
+                    ? "Please send me the available certificates, inspection reports and test-grind records."
+                    : ""
+                }
                 placeholder="Share your component, machine or service requirements..."
                 className="mt-1 w-full resize-y rounded-md border border-line bg-white px-3 py-2 text-sm text-navy outline-none placeholder:text-slate-400 focus:border-tech"
               />
@@ -178,7 +194,7 @@ export default function ContactBand({
                 type="submit"
                 className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-signal px-5 text-sm font-semibold text-white transition-colors hover:bg-red-700"
               >
-                Send enquiry
+                {requestDocuments ? "Send document request" : "Send enquiry"}
                 <ArrowUpRight size={17} />
               </button>
             </div>

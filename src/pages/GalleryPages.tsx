@@ -89,7 +89,7 @@ export function Certifications() {
               <p className="text-slate-600 max-w-2xl">
                 Certificates, inspection reports and test-grind records are shared on request with your quotation.
               </p>
-              <Link to="/contact" className="shrink-0 h-12 px-7 inline-flex items-center justify-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors">
+              <Link to="/contact?request=documents" className="shrink-0 h-12 px-7 inline-flex items-center justify-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors">
                 Request documents →
               </Link>
             </div>
@@ -104,11 +104,6 @@ export function ComponentManufacturing() {
   const parts = [
     { t: "Internal-ground components", s: "Customer-supplied component photo", img: { src: SITE_ASSETS.awhComponent, fallback: SITE_ASSETS.igComponent } },
     { t: "External-ground components", s: "Customer-supplied component photo", img: { src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.awhComponent } },
-    { t: "PWH components", s: "Plain wheel head · PWH 200x400", img: { src: SITE_ASSETS.pwhComponents, fallback: SITE_ASSETS.pwhDetail } },
-    { t: "PWH machine details", s: "Plain wheel head · PWH 200x400", img: { src: SITE_ASSETS.pwhDetail, fallback: SITE_ASSETS.pwhMachine } },
-    { t: "AWH wheel dressing", s: "Angular wheel head grinder", img: { src: SITE_ASSETS.awhDressing, fallback: SITE_ASSETS.awhMachine } },
-    { t: "IG grinding machine", s: "Internal grinder · IG series", img: { src: SITE_ASSETS.igMachine, fallback: SITE_ASSETS.igSpindle } },
-    { t: "IG wheel spindle", s: "Internal grinding spindle detail", img: { src: SITE_ASSETS.igSpindle, fallback: SITE_ASSETS.igMachine } },
   ];
   return (
     <>

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 export default function CtaBand({
-  title = "Send Your Component Drawing for a Cycle-Time & Process Study",
+  title = "Talk to our team about your grinding requirements",
   cta = "Contact Engineering",
 }: {
   title?: string;

@@ -204,7 +204,7 @@ export function JobProduction() {
           </div>
         </div>
       </section>
-      <CtaBand />
+      <CtaBand title="Send Your Component Drawing for a Cycle-Time & Process Study" />
     </>
   );
 }

@@ -15,7 +15,6 @@ export function CompanyProfile() {
     ["Company", "Renuka Grinding Solutions (A Unit of Renuka Engineering Service)"],
     ["Founder", "Mr. B. Ramappa, ex-Mysore Kirloskar Ltd. (MKL)"],
     ["TEAM EXPERIENCE", "Four Decades of Expertise in Precision CNC Grinding Machine Building."],
-    ["R&D", "5 years of dedicated R&D referencing imported machines"],
     ["Registered works", "Bommasandra Industrial Area, Bengaluru – 560099"],
     ["Exhibitions", "IMTEX 2019 · 2023 · 2025 and ENGIMACH 2025"],
   ];
@@ -34,8 +33,7 @@ export function CompanyProfile() {
             <Reveal delay={0.1}>
               <p className="mt-6 text-slate-600 leading-relaxed">
                 RGS was founded by Mr. B. Ramappa, formerly of Mysore Kirloskar Ltd. (MKL), with a core team of grinding
-                specialists carrying 54 years of experience. Five years of dedicated R&amp;D, referencing imported
-                machines, shaped a range of rigid, repeatable CNC grinders designed for continuous production.
+                specialists carrying 54 years of experience.
               </p>
               <p className="mt-4 text-slate-600 leading-relaxed">
                 Today RGS builds Angular Wheel Head, Internal and Plain Wheel Head CNC grinders, reconditions and retrofits
@@ -99,9 +97,7 @@ export function Leadership() {
             <Reveal delay={0.1}>
               <p className="mt-6 text-slate-600 leading-relaxed">
                 Mr. B. Ramappa brings decades of grinding-machine experience from Mysore Kirloskar Ltd. (MKL). He founded
-                RGS to prove that rigid, accurate and serviceable CNC grinders can be engineered and built in India —
-                and committed five years of R&amp;D, referencing imported machines, before bringing the machines to
-                market.
+                RGS to prove that rigid, accurate and serviceable CNC grinders can be engineered and built in India.
               </p>
               <p className="mt-4 text-slate-600 leading-relaxed">
                 He leads a team of specialists with 10 to 40 years of experience in design, assembly, hand-scraping,
@@ -137,7 +133,6 @@ export function Leadership() {
 export function Timeline() {
   const events = [
     { when: "ORIGINS", t: "MKL grinding heritage", d: "Founder Mr. B. Ramappa and RGS specialists build deep grinding-machine expertise at Mysore Kirloskar Ltd." },
-    { when: "R&D", t: "Five years of dedicated development", d: "Imported machines used as reference to engineer rigidity, spindle accuracy and CNC control integration." },
     { when: "PRODUCTION", t: "AWH, IG and PWH CNC series", d: "Angular Wheel Head, Internal and Plain Wheel Head grinders enter production at the Bommasandra works." },
     { when: "FIELD PROOF", t: "26+ Tier-1 plant retrofits", d: "Retrofits and reconditioning delivered for leading automotive and engineering plants." },
     { when: "2019", t: "IMTEX 2019", d: "RGS exhibits at IMTEX, India's metal-cutting machine tool show." },

@@ -22,17 +22,34 @@ export default function LegacySection() {
           >
             <p className="font-mono font-semibold text-[11px] tracking-[0.18em] text-signal">THE RGS LEGACY</p>
             <h2 className="mt-4 font-heading font-bold text-[32px] sm:text-4xl lg:text-[46px] leading-[1.06] text-navy">
-              Built Around Precision Manufacturing
+              Built on Experience. Driven by Precision
             </h2>
             <p className="mt-6 text-[16px] leading-relaxed text-slate-600">
-              RGS was founded by <strong className="text-navy font-semibold">Mr. B. Ramappa</strong>, formerly of
-              Mysore Kirloskar Ltd. (MKL), together with grinding specialists carrying 10 to 40 years of hands-on
-              machine-building experience.
+              RGS was founded by <strong className="text-navy font-semibold">Mr. B. Ramappa</strong>, formerly
+              associated with Mysore Kirloskar Ltd. (MKL), bringing together a strong foundation in machine-building
+              expertise and precision engineering.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-slate-600">
-              After five years of dedicated R&amp;D benchmarked against imported machines, RGS grew into a complete
-              grinding ecosystem — CNC machines, retrofits, reconditioning, job production and lifetime support —
-              exhibited at IMTEX 2019, 2023, 2025 and ENGIMACH 2025.
+              The company is backed by a team of experienced grinding specialists with 10 to 40 years of hands-on
+              experience in machine design, development and manufacturing.
+            </p>
+            <p className="mt-4 text-[16px] leading-relaxed text-slate-600">
+              Driven by a commitment to engineering excellence, RGS invested in dedicated research and development,
+              benchmarking its machine designs and performance against established international standards and imported
+              grinding technologies.
+            </p>
+            <p className="mt-4 text-[16px] leading-relaxed text-slate-600">
+              Over the years, RGS has evolved into a manufacturer of advanced grinding solutions, offering CNC Internal
+              Grinding, CNC OD Grinding and PWH Grinding Machines, built to deliver precision, reliability and consistent
+              performance.
+            </p>
+            <p className="mt-4 text-[16px] leading-relaxed text-slate-600">
+              Our engineering journey and technological capabilities have been showcased at leading industrial
+              exhibitions, including IMTEX 2019, IMTEX 2023, IMTEX 2025 and ENGIMACH 2025.
+            </p>
+            <p className="mt-4 text-[16px] leading-relaxed text-slate-600">
+              At RGS, we combine decades of practical engineering knowledge with continuous innovation to develop
+              grinding solutions that meet the evolving demands of modern manufacturing.
             </p>
             <Link
               to="/about/company-profile"

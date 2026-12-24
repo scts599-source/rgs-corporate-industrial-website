@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight } from "lucide-react";
@@ -16,6 +16,14 @@ export default function HeroVideoPlaylist() {
   const hero = HEROES[index];
   const next = () => setIndex((index + 1) % HEROES.length);
   const prev = () => setIndex((index - 1 + HEROES.length) % HEROES.length);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setIndex((current) => (current + 1) % HEROES.length);
+    }, 3000);
+
+    return () => window.clearInterval(interval);
+  }, []);
 
   return (
     <section className="relative h-[100svh] min-h-[540px] max-h-[760px] w-full overflow-hidden bg-white text-navy pt-[144px]">
