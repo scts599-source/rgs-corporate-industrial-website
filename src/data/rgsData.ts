@@ -346,7 +346,7 @@ export const CONTACT = {
 };
 
 export const productPath = (m: { id: string }) =>
-  m.id === "recon" ? "/services/remanufacturing-retrofitting" : `/products/${m.id}`;
+  m.id === "recon" ? "/services/reconditioning-retrofitting" : `/products/${m.id}`;
 
 /** Product names displayed in the home-page hero carousel. */
 export const HERO_SLIDES = ["AWH CNC Series", "IG CNC Series", "PWH CNC Series"];
@@ -375,10 +375,10 @@ export const NAV_GROUPS = [
   },
   {
     label: "Services",
-    to: "/services/remanufacturing-retrofitting",
+    to: "/services/reconditioning-retrofitting",
     items: [
-      { label: "Remanufacturing & Retrofitting", sub: "", to: "/services/remanufacturing-retrofitting" },
-      { label: "Automation", sub: "", to: "/services/remanufacturing-retrofitting#automation" },
+      { label: "Reconditioning & Retrofitting", sub: "", to: "/services/reconditioning-retrofitting" },
+      { label: "Automation", sub: "", to: "/services/automation" },
       { label: "Job Production", sub: "", to: "/services/job-production" },
     ],
   },

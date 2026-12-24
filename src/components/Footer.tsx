@@ -11,9 +11,8 @@ const MACH = [
   ["Centreless Grinding Solutions", "/products/centreless"],
 ];
 const SERV = [
-  ["Machine Reconditioning", "/services/remanufacturing-retrofitting"],
-  ["CNC Retrofitting", "/services/remanufacturing-retrofitting"],
-  ["Automation", "/services/remanufacturing-retrofitting#automation"],
+  ["Reconditioning & Retrofitting", "/services/reconditioning-retrofitting"],
+  ["Automation", "/services/automation"],
   ["Job Production", "/services/job-production"],
 ];
 

@@ -23,9 +23,9 @@ export function RemanufacturingRetrofitting() {
     <>
       <PageHero
         eyebrow="SERVICES"
-        title="Remanufacturing & Retrofitting"
+        title="Reconditioning & Retrofitting"
         description="Complete mechanical, electrical and electronic rebuilding and CNC retrofitting that returns your machines to OEM-grade accuracy."
-        crumbs={[{ label: SERVICES }, { label: "Remanufacturing & Retrofitting" }]}
+        crumbs={[{ label: SERVICES }, { label: "Reconditioning & Retrofitting" }]}
       />
       <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-5 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
@@ -81,11 +81,46 @@ export function RemanufacturingRetrofitting() {
           </div>
         </div>
       </section>
-      <section id="automation" className="bg-white py-16 lg:py-24">
+      <section className="bg-mist py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
+          <SectionHead eyebrow="OUR PROCESS" title="From audit to production in five stages" />
+          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line">
+            {steps.map(([n, t, d], i) => (
+              <Reveal key={n} delay={i * 0.06} className="bg-white">
+                <div className="p-6 h-full">
+                  <span className="font-mono font-semibold text-xs text-signal">{n}</span>
+                  <h3 className="mt-2 font-heading font-bold text-lg text-navy">{t}</h3>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{d}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/contact?machine=recon" className="h-12 px-7 inline-flex items-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors">
+              Enquire about retrofitting →
+            </Link>
+          </div>
+        </div>
+      </section>
+      <CtaBand />
+    </>
+  );
+}
+
+export function Automation() {
+  return (
+    <>
+      <PageHero
+        eyebrow="SERVICES"
+        title="Automation"
+        description="Grinding machine automation engineered around your process, from component loading to in-process gauging."
+        crumbs={[{ label: SERVICES }, { label: "Automation" }]}
+      />
+      <section className="bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-[1440px] px-5 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <SectionHead
-              eyebrow="AUTOMATION"
+              eyebrow="GRINDING AUTOMATION"
               title="Automation engineered around your grinding process"
               body="Integrate loading and unloading, in-process gauging and material handling to support consistent, productive grinding cycles."
             />
@@ -109,27 +144,6 @@ export function RemanufacturingRetrofitting() {
               <span className="absolute top-0 left-0 h-12 w-12 border-t-2 border-l-2 border-signal" />
             </div>
           </Reveal>
-        </div>
-      </section>
-      <section className="bg-mist py-16 lg:py-24">
-        <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
-          <SectionHead eyebrow="OUR PROCESS" title="From audit to production in five stages" />
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 gap-px bg-line border border-line">
-            {steps.map(([n, t, d], i) => (
-              <Reveal key={n} delay={i * 0.06} className="bg-white">
-                <div className="p-6 h-full">
-                  <span className="font-mono font-semibold text-xs text-signal">{n}</span>
-                  <h3 className="mt-2 font-heading font-bold text-lg text-navy">{t}</h3>
-                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">{d}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/contact?machine=recon" className="h-12 px-7 inline-flex items-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors">
-              Enquire about retrofitting →
-            </Link>
-          </div>
         </div>
       </section>
       <CtaBand />
