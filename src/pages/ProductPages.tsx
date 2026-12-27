@@ -66,7 +66,7 @@ export function ProductDetail() {
   if (!machine) return <Navigate to="/products" replace />;
   if (machine.id === "recon") return <Navigate to={productPath(machine)} replace />;
 
-  const others = MACHINES.filter((m) => m.id !== machine.id);
+  const others = MACHINES.filter((m) => m.id !== machine.id && m.id !== "recon");
   const list = tab === "standard" ? machine.standard : machine.optional;
   const gallery = machine.gallery?.length ? machine.gallery : [machine.image];
   const selectedImage = gallery[activeImage] ?? gallery[0];
@@ -96,7 +96,7 @@ export function ProductDetail() {
             <div className="mt-6 flex flex-col sm:flex-row flex-wrap gap-3">
               <Link
                 to={`/contact?machine=${machine.id}`}
-                className="h-12 px-7 inline-flex items-center justify-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors"
+                className="h-12 px-7 inline-flex items-center justify-center bg-signal hover:bg-[#c90f1a] text-white font-semibold text-sm rounded-sm transition-colors"
               >
                 Enquire about this product →
               </Link>
@@ -218,7 +218,7 @@ export function ProductDetail() {
       <section className="bg-white py-14 lg:py-20">
         <div className="mx-auto max-w-[1440px] px-5 lg:px-10">
           <h2 className="font-heading font-bold text-2xl text-navy">Explore other products</h2>
-          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {others.map((m) => (
               <Link
                 key={m.id}

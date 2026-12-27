@@ -103,7 +103,7 @@ export default function Header() {
           <div className="flex items-center gap-3">
             <Link
               to="/contact"
-              className="hidden sm:inline-flex items-center h-10 px-5 bg-signal hover:bg-red-700 text-white text-[13px] font-semibold rounded-sm transition-colors"
+              className="hidden sm:inline-flex items-center h-10 px-5 bg-signal hover:bg-[#c90f1a] text-white text-[13px] font-semibold rounded-sm transition-colors"
             >
               Enquire Now
             </Link>

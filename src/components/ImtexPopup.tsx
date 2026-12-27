@@ -69,7 +69,7 @@ export default function ImtexPopup() {
               <Link
                 to="/products"
                 onClick={() => setOpen(false)}
-                className="inline-flex h-11 items-center justify-center bg-signal px-5 text-sm font-semibold text-white hover:bg-red-700 transition-colors"
+                className="inline-flex h-11 items-center justify-center bg-signal px-5 text-sm font-semibold text-white hover:bg-[#c90f1a] transition-colors"
               >
                 Explore RGS machines
               </Link>

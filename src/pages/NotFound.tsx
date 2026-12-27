@@ -18,7 +18,7 @@ export default function NotFound() {
           </p>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/" className="inline-flex h-12 items-center gap-2 rounded-sm bg-[#E31825] px-5 text-sm font-bold text-white transition-colors hover:bg-red-700">
+          <Link to="/" className="inline-flex h-12 items-center gap-2 rounded-sm bg-[#E31825] px-5 text-sm font-bold text-white transition-colors hover:bg-[#c90f1a]">
             <ArrowLeft size={16} /> Back to home
           </Link>
           <Link to="/products" className="inline-flex h-12 items-center gap-2 rounded-sm border border-white/30 px-5 text-sm font-bold text-white transition-colors hover:bg-white/10">

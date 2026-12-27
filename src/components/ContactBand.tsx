@@ -192,7 +192,7 @@ export default function ContactBand({
               <p className="text-[11px] text-slate-500">Opens a new email to {CONTACT.email}.</p>
               <button
                 type="submit"
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-signal px-5 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-md bg-signal px-5 text-sm font-semibold text-white transition-colors hover:bg-[#c90f1a]"
               >
                 {requestDocuments ? "Send document request" : "Send enquiry"}
                 <ArrowUpRight size={17} />

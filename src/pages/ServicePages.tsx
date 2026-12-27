@@ -96,7 +96,7 @@ export function ReconditioningRetrofitting() {
             ))}
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/contact?machine=recon" className="h-12 px-7 inline-flex items-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors">
+            <Link to="/contact?machine=recon" className="h-12 px-7 inline-flex items-center bg-signal hover:bg-[#c90f1a] text-white font-semibold text-sm rounded-sm transition-colors">
               Enquire about retrofitting →
             </Link>
           </div>
@@ -133,7 +133,7 @@ export function Automation() {
                   </li>
                 ))}
               </ul>
-              <Link to="/contact" className="mt-7 h-12 px-7 inline-flex items-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors">
+              <Link to="/contact" className="mt-7 h-12 px-7 inline-flex items-center bg-signal hover:bg-[#c90f1a] text-white font-semibold text-sm rounded-sm transition-colors">
                 Discuss automation →
               </Link>
             </Reveal>
@@ -175,7 +175,7 @@ export function JobProduction() {
               body="Send us your drawing. Our engineers prove the process on RGS machines, benchmarking against results like 30–32 sec bearing cup grinding cycle times, before you invest in a machine or outsource volume."
             />
             <Reveal delay={0.1}>
-              <Link to="/contact" className="mt-7 h-12 px-7 inline-flex items-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors">
+              <Link to="/contact" className="mt-7 h-12 px-7 inline-flex items-center bg-signal hover:bg-[#c90f1a] text-white font-semibold text-sm rounded-sm transition-colors">
                 Send a drawing →
               </Link>
             </Reveal>

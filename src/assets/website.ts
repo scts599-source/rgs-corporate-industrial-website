@@ -1,5 +1,6 @@
 export const SITE_ASSETS = {
-  pwhMachine: new URL("./website/pwh-machine-main.png", import.meta.url).href,
+  pwhMachine: "https://i.ibb.co/h1r4R76S/Renuka-Industrial-CNC-Grinding-Machine.png",
+  pwhMachineFallback: new URL("./website/pwh-machine-main.png", import.meta.url).href,
   pwhDetail: new URL("./website/pwh-detail.jpg", import.meta.url).href,
   pwhComponents: new URL("./website/pwh-components.jpg", import.meta.url).href,
   awhMachine: new URL("./website/awh-machine-main.jpg", import.meta.url).href,
@@ -18,7 +19,7 @@ export const SITE_ASSETS = {
   imtex2023: new URL("./website/imtex-2023.jpg", import.meta.url).href,
   imtex2023Detail: new URL("./website/imtex-2023-detail.jpg", import.meta.url).href,
   imtex2025: new URL("./website/imtex-2025.jpg", import.meta.url).href,
-  imtex2027Poster: new URL("./website/imtex-2027-poster.png", import.meta.url).href,
+  imtex2027Poster: "https://i.ibb.co/M5ydfMXP/RGS-at-IMTEX-2027.png",
   customerBosch: new URL("./website/customer-bosch.jpg", import.meta.url).href,
   customerSkf: new URL("./website/customer-skf.jpg", import.meta.url).href,
   customerToyota: new URL("./website/customer-toyota.jpg", import.meta.url).href,

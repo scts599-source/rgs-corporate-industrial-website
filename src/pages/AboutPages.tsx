@@ -223,7 +223,7 @@ export function Testimonials() {
               </div>
               <Link
                 to="/contact"
-                className="shrink-0 h-12 px-7 inline-flex items-center justify-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors"
+                className="shrink-0 h-12 px-7 inline-flex items-center justify-center bg-signal hover:bg-[#c90f1a] text-white font-semibold text-sm rounded-sm transition-colors"
               >
                 Request references →
               </Link>

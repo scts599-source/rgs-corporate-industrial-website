@@ -64,8 +64,8 @@ export default function HeroVideoPlaylist() {
       </div>
 
       <div className="absolute z-20 right-5 sm:right-8 top-[48%] flex flex-col gap-2">
-        <button onClick={prev} aria-label="Previous slide" className="w-11 h-11 rounded-full bg-[#101D35] text-white flex items-center justify-center"><ArrowLeft size={18} /></button>
-        <button onClick={next} aria-label="Next slide" className="w-11 h-11 rounded-full bg-[#8293A8]/80 text-white flex items-center justify-center"><ArrowRight size={18} /></button>
+        <button onClick={prev} aria-label="Previous slide" className="w-11 h-11 rounded-full bg-[#101D35] text-white flex items-center justify-center transition-colors hover:bg-[#E31825] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E31825]"><ArrowLeft size={18} /></button>
+        <button onClick={next} aria-label="Next slide" className="w-11 h-11 rounded-full bg-[#E31825] text-white flex items-center justify-center transition-colors hover:bg-[#c90f1a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E31825]"><ArrowRight size={18} /></button>
       </div>
 
       <div className="hero-products absolute z-30 bottom-4 sm:bottom-6 left-4 right-4 sm:left-6 sm:right-6 lg:left-10 lg:right-10 mx-auto max-w-[1360px] overflow-hidden rounded-2xl border border-white/60 bg-white/70 shadow-[0_12px_42px_rgba(16,29,53,0.2)] backdrop-blur-xl">

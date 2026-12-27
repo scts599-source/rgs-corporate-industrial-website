@@ -6,16 +6,16 @@ export interface ImgSrc {
 }
 
 export const IMAGES: Record<string, ImgSrc> = {
-  awh: { src: SITE_ASSETS.awhMachine, fallback: SITE_ASSETS.pwhMachine },
+  awh: { src: SITE_ASSETS.awhMachine, fallback: SITE_ASSETS.pwhMachineFallback },
   ig: { src: SITE_ASSETS.igMachine, fallback: SITE_ASSETS.awhMachine },
-  pwh: { src: SITE_ASSETS.pwhMachine, fallback: SITE_ASSETS.awhMachine },
+  pwh: { src: SITE_ASSETS.pwhMachine, fallback: SITE_ASSETS.pwhMachineFallback },
   centreless: { src: SITE_ASSETS.centrelessCutout, fallback: SITE_ASSETS.imtex2025 },
   recon: { src: SITE_ASSETS.retrofitMkl, fallback: SITE_ASSETS.awhMachine },
   intro: { src: SITE_ASSETS.pwhMachine, fallback: SITE_ASSETS.awhMachine },
-  engBed: { src: SITE_ASSETS.awhMachine, fallback: SITE_ASSETS.pwhMachine },
+  engBed: { src: SITE_ASSETS.awhMachine, fallback: SITE_ASSETS.pwhMachineFallback },
   engBearing: { src: SITE_ASSETS.igSpindle, fallback: SITE_ASSETS.awhDressing },
   engGuide: { src: SITE_ASSETS.pwhDetail, fallback: SITE_ASSETS.igComponent },
-  engControls: { src: SITE_ASSETS.igMachine, fallback: SITE_ASSETS.pwhMachine },
+  engControls: { src: SITE_ASSETS.igMachine, fallback: SITE_ASSETS.pwhMachineFallback },
 };
 
 export interface SpecRow {
@@ -138,7 +138,7 @@ export const MACHINES: Machine[] = [
     image: IMAGES.pwh,
     gallery: [
       IMAGES.pwh,
-      { src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.pwhMachine },
+      { src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.pwhMachineFallback },
     ],
     enquiryLabel: "PWH CNC Plain Wheel Head Grinder (200x400)",
     specs: [

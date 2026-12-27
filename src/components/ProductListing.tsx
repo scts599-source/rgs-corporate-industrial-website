@@ -63,7 +63,7 @@ export default function ProductListing({ showHeading = true }: { showHeading?: b
                   </Link>
                   <Link
                     to={`/contact?machine=${m.id}`}
-                    className="h-11 flex items-center justify-center bg-signal hover:bg-red-700 text-white text-[13px] font-semibold rounded-sm transition-colors"
+                    className="h-11 flex items-center justify-center bg-signal hover:bg-[#c90f1a] text-white text-[13px] font-semibold rounded-sm transition-colors"
                   >
                     Enquire →
                   </Link>

@@ -89,7 +89,7 @@ export function Certifications() {
               <p className="text-slate-600 max-w-2xl">
                 Certificates, inspection reports and test-grind records are shared on request with your quotation.
               </p>
-              <Link to="/contact?request=documents" className="shrink-0 h-12 px-7 inline-flex items-center justify-center bg-signal hover:bg-red-700 text-white font-semibold text-sm rounded-sm transition-colors">
+              <Link to="/contact?request=documents" className="shrink-0 h-12 px-7 inline-flex items-center justify-center bg-signal hover:bg-[#c90f1a] text-white font-semibold text-sm rounded-sm transition-colors">
                 Request documents →
               </Link>
             </div>
