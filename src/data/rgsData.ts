@@ -49,7 +49,7 @@ export const MACHINES: Machine[] = [
     gallery: [
       IMAGES.awh,
       { src: SITE_ASSETS.awhDressing, fallback: SITE_ASSETS.awhMachine },
-      { src: SITE_ASSETS.awhComponent, fallback: SITE_ASSETS.awhMachine },
+      { src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.awhMachine },
     ],
     enquiryLabel: "AWH CNC Grinder (160x460 / 250x460 / 350x900)",
     specs: [
@@ -95,6 +95,7 @@ export const MACHINES: Machine[] = [
     gallery: [
       IMAGES.ig,
       { src: SITE_ASSETS.igSpindle, fallback: SITE_ASSETS.igMachine },
+      { src: SITE_ASSETS.awhComponent, fallback: SITE_ASSETS.igMachine },
     ],
     enquiryLabel: "IG CNC Internal Grinder (1260 / 1260XL)",
     specs: [
@@ -337,7 +338,7 @@ export const CONTACT = {
   phone1Href: "tel:+919845080082",
   phone2: "+91 98453 36826",
   phone2Href: "tel:+919845336826",
-  email: "sales@rgsgrinders.com",
+  email: "renukaengg04@yahoo.com",
   whatsappBase: "https://wa.me/919845080082?text=",
   whatsappDefault:
     "Hello RGS Team, I would like to enquire about a CNC Grinding Machine.",

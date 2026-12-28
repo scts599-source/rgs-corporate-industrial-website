@@ -6,7 +6,7 @@ const link = "text-sm text-white/65 hover:text-white transition-colors text-left
 
 const MACH = [
   ["AWH CNC Series", "/products/awh"],
-  ["IG 1260 / 1260XL", "/products/ig"],
+  ["IG CNC Grinder", "/products/ig"],
   ["PWH CNC Grinder", "/products/pwh"],
   ["Centreless Grinding Solutions", "/products/centreless"],
 ];
