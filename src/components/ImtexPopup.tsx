@@ -44,7 +44,7 @@ export default function ImtexPopup() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2 }}
-            className="relative flex max-h-[80vh] w-fit max-w-[min(90vw,440px)] items-center justify-center overflow-hidden rounded-sm bg-white shadow-2xl"
+            className="relative flex max-h-[85vh] w-fit max-w-[90vw] items-center justify-center overflow-hidden rounded-sm bg-white shadow-2xl md:max-w-[70vw]"
             onClick={(event) => event.stopPropagation()}
           >
             <button
@@ -58,7 +58,7 @@ export default function ImtexPopup() {
             <img
               src={SITE_ASSETS.imtex2027Poster}
               alt="RGS at IMTEX 2027, January 21–27, Hall 5, Stall C-105"
-              className="max-h-[80vh] max-w-[min(90vw,440px)] w-auto object-contain"
+              className="max-h-[85vh] max-w-[90vw] w-auto object-contain md:max-w-[70vw]"
             />
           </motion.div>
         </motion.div>

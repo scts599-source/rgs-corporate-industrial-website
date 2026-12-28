@@ -182,8 +182,8 @@ export function JobProduction() {
           </div>
           <Reveal delay={0.1}>
             <div className="grid grid-cols-2 gap-4">
-              <SmartImage image={{ src: SITE_ASSETS.awhComponent, fallback: SITE_ASSETS.igComponent }} alt="Precision-ground components" className="aspect-[3/4] w-full rounded-sm bg-mist object-contain" />
-              <SmartImage image={{ src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.awhComponent }} alt="Precision-ground shafts and components" className="aspect-[3/4] w-full rounded-sm bg-mist object-contain" />
+              <SmartImage image={{ src: SITE_ASSETS.awhComponent, fallback: SITE_ASSETS.igComponent }} alt="Precision-ground components" className="aspect-[3/4] w-full rounded-sm bg-mist object-cover" />
+              <SmartImage image={{ src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.awhComponent }} alt="Precision-ground shafts and components" className="aspect-[3/4] w-full rounded-sm bg-mist object-cover" />
             </div>
           </Reveal>
         </div>

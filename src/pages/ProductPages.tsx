@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Check, MessageCircle, Phone, Plus } from "lucide-react";
@@ -83,20 +83,25 @@ export function ProductDetail() {
             <p className="mt-3 text-slate-600 leading-relaxed">{machine.summary}</p>
             <ul className="mt-4 space-y-2.5">
               {machine.specs.slice(0, 4).map((spec) => (
-                <li key={spec.label} className="flex gap-2.5 text-sm leading-relaxed text-slate-600">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
-                  <div className="min-w-0">
-                    <strong className="font-semibold text-navy">{spec.label}:</strong> {spec.value}
-                    {spec.label === "Process" && machine.rangeProducts && (
-                      <div className="mt-2">
-                        <p className="font-semibold text-navy">Range of products</p>
+                <Fragment key={spec.label}>
+                  <li className="flex gap-2.5 text-sm leading-relaxed text-slate-600">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
+                    <div className="min-w-0">
+                      <strong className="font-semibold text-navy">{spec.label}:</strong> {spec.value}
+                    </div>
+                  </li>
+                  {spec.label === "Process" && machine.rangeProducts && (
+                    <li className="flex gap-2.5 text-sm leading-relaxed text-slate-600">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
+                      <div className="min-w-0">
+                        <strong className="font-semibold text-navy">Range of products</strong>
                         <ul className="mt-1 list-disc space-y-1 pl-5">
                           {machine.rangeProducts.map((product) => <li key={product}>{product}</li>)}
                         </ul>
                       </div>
-                    )}
-                  </div>
-                </li>
+                    </li>
+                  )}
+                </Fragment>
               ))}
             </ul>
 

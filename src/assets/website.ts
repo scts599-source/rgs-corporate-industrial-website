@@ -1,5 +1,5 @@
 export const SITE_ASSETS = {
-  pwhMachine: new URL("../../Renuka CNC Internal Grinding Machine.png", import.meta.url).href,
+  pwhMachine: new URL("./website/pwh-machine-requested.png", import.meta.url).href,
   pwhMachineFallback: new URL("./website/pwh-machine-main.png", import.meta.url).href,
   pwhDetail: new URL("./website/pwh-detail.jpg", import.meta.url).href,
   pwhComponents: new URL("./website/pwh-components.jpg", import.meta.url).href,
@@ -44,5 +44,5 @@ export const SITE_ASSETS = {
   clientMsl: new URL("./website/client-msl.png", import.meta.url).href,
   pwhBrochure: new URL("../../Website/Broucher PWH.pdf", import.meta.url).href,
   companyBrochure: new URL("../../RENUKA GRINDING SOLUTIONS Brochure Renuka new .pdf", import.meta.url).href,
-  isoCertificate: new URL("../../ISO certificate.pdf", import.meta.url).href,
+  isoCertificate: new URL("./website/iso-certificate.png", import.meta.url).href,
 };

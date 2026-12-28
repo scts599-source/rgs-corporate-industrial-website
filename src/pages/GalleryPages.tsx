@@ -95,7 +95,11 @@ export function Certifications() {
                   Open certificate
                 </a>
               </div>
-              <iframe title="ISO 9001 certificate" src={SITE_ASSETS.isoCertificate} className="mt-6 h-[70vh] min-h-[480px] w-full border border-line bg-white" />
+              <img
+                src={SITE_ASSETS.isoCertificate}
+                alt="RGS ISO 9001 certificate"
+                className="mx-auto mt-6 block h-[70vh] max-h-[800px] w-full border border-line bg-white object-contain"
+              />
             </div>
           </Reveal>
           <Reveal className="mt-10">

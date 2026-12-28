@@ -65,10 +65,10 @@ export function CompanyProfile() {
 }
 
 export function Leadership() {
-  const leaders: { name?: string; role?: string; image: string }[] = [
+  const leaders: { name: string; role: string; image: string }[] = [
     { name: "Devaraj", role: "Joint Managing Director", image: SITE_ASSETS.devaraj },
-    { image: SITE_ASSETS.sridhar },
-    { image: SITE_ASSETS.jade },
+    { name: "Sridhar Hegde", role: "Design Head", image: SITE_ASSETS.sridhar },
+    { name: "Subramanya Jade", role: "Technical Head", image: SITE_ASSETS.jade },
   ];
   return (
     <>
@@ -112,15 +112,13 @@ export function Leadership() {
           <SectionHead eyebrow="LEADERSHIP TEAM" title="Meet the people leading RGS engineering and operations" />
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {leaders.map((leader, i) => (
-              <Reveal key={leader.name ?? leader.image} delay={i * 0.08}>
+              <Reveal key={leader.name} delay={i * 0.08}>
                 <article className="h-full overflow-hidden border border-line bg-white">
-                  <img src={leader.image} alt={leader.name ?? "RGS leadership portrait"} className="aspect-[4/3] w-full object-cover object-top" loading="lazy" />
-                  {leader.name && leader.role && (
-                    <div className="p-6">
-                      <h3 className="font-heading font-bold text-xl text-navy">{leader.name}</h3>
-                      <p className="mt-1 font-mono text-xs font-semibold tracking-wide text-signal">{leader.role}</p>
-                    </div>
-                  )}
+                  <img src={leader.image} alt={leader.name} className="aspect-[4/3] w-full object-cover object-top" loading="lazy" />
+                  <div className="p-6">
+                    <h3 className="font-heading font-bold text-xl text-navy">{leader.name}</h3>
+                    <p className="mt-1 font-mono text-xs font-semibold tracking-wide text-signal">{leader.role}</p>
+                  </div>
                 </article>
               </Reveal>
             ))}
