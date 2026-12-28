@@ -14,7 +14,7 @@ export function CompanyProfile() {
   const facts = [
     ["Company", "Renuka Grinding Solutions (A Unit of Renuka Engineering Service)"],
     ["Founder", "Mr. B. Ramappa, ex-Mysore Kirloskar Ltd. (MKL)"],
-    ["TEAM EXPERIENCE", "Four Decades of Expertise in Precision CNC Grinding Machine Building."],
+    ["TEAM EXPERIENCE", "54 years of expertise in precision CNC grinding machine building."],
     ["Registered works", "Bommasandra Industrial Area, Bengaluru – 560099"],
     ["Exhibitions", "IMTEX 2019 · 2023 · 2025 and ENGIMACH 2025"],
   ];
@@ -37,8 +37,8 @@ export function CompanyProfile() {
               </p>
               <p className="mt-4 text-slate-600 leading-relaxed">
                 Today RGS builds Angular Wheel Head, Internal and Plain Wheel Head CNC grinders, reconditions and retrofits
-                machines from Studer to HMT, supports plants through AMC and spares, and offers centreless solutions
-                through its strategic alliance with SMT.
+                machines from Studer to HMT, supports plants with spares, and offers Centerless & Double disc grinding
+                solutions through its strategic alliance with SMT.
               </p>
             </Reveal>
           </div>
@@ -65,10 +65,10 @@ export function CompanyProfile() {
 }
 
 export function Leadership() {
-  const leaders = [
-    { name: "Devaraj", role: "Chief Operations Officer", image: SITE_ASSETS.devaraj },
-    { name: "Sridhar Hegde", role: "Design Head", image: SITE_ASSETS.sridhar },
-    { name: "Subramanya Jade", role: "Technical Head", image: SITE_ASSETS.jade },
+  const leaders: { name?: string; role?: string; image: string }[] = [
+    { name: "Devaraj", role: "Joint Managing Director", image: SITE_ASSETS.devaraj },
+    { image: SITE_ASSETS.sridhar },
+    { image: SITE_ASSETS.jade },
   ];
   return (
     <>
@@ -100,7 +100,7 @@ export function Leadership() {
                 RGS to prove that rigid, accurate and serviceable CNC grinders can be engineered and built in India.
               </p>
               <p className="mt-4 text-slate-600 leading-relaxed">
-                He leads a team of specialists with 10 to 40 years of experience in design, assembly, hand-scraping,
+                He leads a team of specialists with 54 years of experience in design, assembly, hand-scraping,
                 controls and service.
               </p>
             </Reveal>
@@ -112,13 +112,15 @@ export function Leadership() {
           <SectionHead eyebrow="LEADERSHIP TEAM" title="Meet the people leading RGS engineering and operations" />
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {leaders.map((leader, i) => (
-              <Reveal key={leader.name} delay={i * 0.08}>
+              <Reveal key={leader.name ?? leader.image} delay={i * 0.08}>
                 <article className="h-full overflow-hidden border border-line bg-white">
-                  <img src={leader.image} alt={`${leader.name}, ${leader.role}`} className="aspect-[4/3] w-full object-cover object-top" loading="lazy" />
-                  <div className="p-6">
-                    <h3 className="font-heading font-bold text-xl text-navy">{leader.name}</h3>
-                    <p className="mt-1 font-mono text-xs font-semibold tracking-wide text-signal">{leader.role}</p>
-                  </div>
+                  <img src={leader.image} alt={leader.name ?? "RGS leadership portrait"} className="aspect-[4/3] w-full object-cover object-top" loading="lazy" />
+                  {leader.name && leader.role && (
+                    <div className="p-6">
+                      <h3 className="font-heading font-bold text-xl text-navy">{leader.name}</h3>
+                      <p className="mt-1 font-mono text-xs font-semibold tracking-wide text-signal">{leader.role}</p>
+                    </div>
+                  )}
                 </article>
               </Reveal>
             ))}
@@ -133,12 +135,13 @@ export function Leadership() {
 export function Timeline() {
   const events = [
     { when: "ORIGINS", t: "MKL grinding heritage", d: "Founder Mr. B. Ramappa and RGS specialists build deep grinding-machine expertise at Mysore Kirloskar Ltd." },
-    { when: "PRODUCTION", t: "AWH, IG and PWH CNC series", d: "Angular Wheel Head, Internal and Plain Wheel Head grinders enter production at the Bommasandra works." },
+    { when: "PRODUCTION", t: "AWH, IG and PWH CNC series", d: "Angular Wheel Head, Internal and Plain Wheel Head grinders enter production at Bommasandra, Bangalore." },
     { when: "FIELD PROOF", t: "26+ Tier-1 plant retrofits", d: "Retrofits and reconditioning delivered for leading automotive and engineering plants." },
     { when: "2019", t: "IMTEX 2019", d: "RGS exhibits at IMTEX, India's metal-cutting machine tool show." },
     { when: "2023", t: "IMTEX 2023", d: "Returns to IMTEX with an expanded CNC grinding range." },
     { when: "2025", t: "IMTEX 2025 & ENGIMACH 2025", d: "Exhibits at both IMTEX and ENGIMACH in 2025." },
-    { when: "ALLIANCE", t: "Allied with SMT for centreless grinding", d: "RGS is allied with Solitaire Machine Tools Ltd. (SMT), Vadodara, for through-feed and in-feed centreless grinding solutions." },
+    { when: "UPCOMING", t: "IMTEX 2027", d: "RGS is preparing to exhibit at IMTEX 2027 in Bengaluru." },
+    { when: "ALLIANCE", t: "Centerless & Double disc grinding solutions", d: "RGS is allied with Solitaire Machine Tools Ltd. (SMT), Vadodara, for through-feed and in-feed grinding processes." },
   ];
   return (
     <>
@@ -186,8 +189,8 @@ export function Testimonials() {
   ];
   const proof = [
     { icon: Factory, k: "30–32 sec", t: "Bearing cup grinding cycle time", d: "A proven benchmark achieved on RGS grinders in production." },
-    { icon: Handshake, k: "26+", t: "Tier-1 plant retrofits", d: "Repeat retrofit and AMC relationships with leading manufacturers." },
-    { icon: Users, k: "22+ yrs", t: "Grinding expertise", d: "Heritage that customers rely on to keep lines running." },
+    { icon: Handshake, k: "26+", t: "Tier-1 plant retrofits", d: "Repeat retrofit relationships with leading manufacturers." },
+    { icon: Users, k: "54 years", t: "Grinding expertise", d: "Heritage that customers rely on to keep lines running." },
   ];
   return (
     <>

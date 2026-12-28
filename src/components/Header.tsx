@@ -126,7 +126,7 @@ export default function Header() {
       >
         <span>
           <span className="font-bold text-red-300">RGS is allied with SMT</span>
-          {" "}(Solitaire Machine Tools Ltd.) for centreless grinding solutions.
+          {" "}(Solitaire Machine Tools Ltd.) for Centerless & Double disc grinding solutions.
         </span>
       </div>
 

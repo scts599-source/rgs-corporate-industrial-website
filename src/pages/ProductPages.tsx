@@ -16,7 +16,7 @@ export function ProductsIndex() {
       <PageHero
         eyebrow="PRODUCTS"
         title="Precision CNC Grinding Machines & Services"
-        description="Angular wheel head, internal and plain wheel head CNC grinders, centreless grinding, retrofits and AMC support."
+        description="Angular wheel head, internal and plain wheel head CNC grinders, Centerless & Double disc grinding solutions, retrofits and reconditioning."
         crumbs={[{ label: "Products" }]}
       />
       <ProductListing showHeading={false} />
@@ -27,7 +27,7 @@ export function ProductsIndex() {
             <h2 className="mt-2 font-heading font-bold text-2xl text-navy">Download the Renuka Grinding Solutions brochure</h2>
           </div>
           <a href={SITE_ASSETS.companyBrochure} download className="inline-flex h-12 items-center justify-center bg-navy px-6 text-sm font-semibold text-white hover:bg-signal transition-colors">
-            Download company brochure (76 MB PDF)
+            Download company brochure (PDF)
           </a>
         </div>
       </section>
@@ -78,9 +78,6 @@ export function ProductDetail() {
           <div>
             <p className="font-mono font-semibold text-[11px] tracking-[0.18em] text-signal">{machine.tag}</p>
             <h1 className="mt-2 font-heading font-bold text-3xl lg:text-[42px] leading-tight text-navy">{machine.title}</h1>
-            <span className="mt-4 inline-flex rounded-full border border-signal px-5 py-2 font-mono text-xs font-medium text-signal">
-              {machine.models}
-            </span>
             <div className="my-6 border-t border-line" />
             <h2 className="font-heading font-bold text-2xl text-navy">Product Description</h2>
             <p className="mt-3 text-slate-600 leading-relaxed">{machine.summary}</p>
@@ -88,7 +85,17 @@ export function ProductDetail() {
               {machine.specs.slice(0, 4).map((spec) => (
                 <li key={spec.label} className="flex gap-2.5 text-sm leading-relaxed text-slate-600">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal" />
-                  <span><strong className="font-semibold text-navy">{spec.label}:</strong> {spec.value}</span>
+                  <div className="min-w-0">
+                    <strong className="font-semibold text-navy">{spec.label}:</strong> {spec.value}
+                    {spec.label === "Process" && machine.rangeProducts && (
+                      <div className="mt-2">
+                        <p className="font-semibold text-navy">Range of products</p>
+                        <ul className="mt-1 list-disc space-y-1 pl-5">
+                          {machine.rangeProducts.map((product) => <li key={product}>{product}</li>)}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>
@@ -209,7 +216,7 @@ export function ProductDetail() {
           </p>
           {machine.id === "pwh" && (
             <a href={SITE_ASSETS.pwhBrochure} download className="mt-6 inline-flex h-11 items-center border border-navy px-5 text-sm font-semibold text-navy hover:bg-navy hover:text-white transition-colors">
-              Download PWH 200x400 brochure
+              Download PWH CNC Series brochure
             </a>
           )}
         </div>
@@ -226,7 +233,7 @@ export function ProductDetail() {
                 className="group border border-line hover:border-navy transition-colors"
               >
                 <div className="aspect-[4/3] overflow-hidden bg-mist">
-                  <SmartImage image={m.image} alt={m.id === "centreless" ? "Centreless grinding machine" : m.title} className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500" />
+                  <SmartImage image={m.image} alt={m.id === "centreless" ? "Centerless grinding machine" : m.title} className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <p className="p-3.5 font-heading font-bold text-sm text-navy group-hover:text-signal transition-colors">
                   {m.title.replace(" (RGS × SMT Alliance)", "")}

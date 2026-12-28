@@ -10,7 +10,7 @@ export const IMAGES: Record<string, ImgSrc> = {
   ig: { src: SITE_ASSETS.igMachine, fallback: SITE_ASSETS.awhMachine },
   pwh: { src: SITE_ASSETS.pwhMachine, fallback: SITE_ASSETS.pwhMachineFallback },
   centreless: { src: SITE_ASSETS.centrelessCutout, fallback: SITE_ASSETS.imtex2025 },
-  recon: { src: SITE_ASSETS.retrofitMkl, fallback: SITE_ASSETS.awhMachine },
+  recon: { src: SITE_ASSETS.retrofitStuder, fallback: SITE_ASSETS.awhMachine },
   intro: { src: SITE_ASSETS.pwhMachine, fallback: SITE_ASSETS.awhMachine },
   engBed: { src: SITE_ASSETS.awhMachine, fallback: SITE_ASSETS.pwhMachineFallback },
   engBearing: { src: SITE_ASSETS.igSpindle, fallback: SITE_ASSETS.awhDressing },
@@ -27,8 +27,8 @@ export interface Machine {
   id: string;
   tag: string;
   title: string;
-  models: string;
   summary: string;
+  rangeProducts?: string[];
   image: ImgSrc;
   gallery?: ImgSrc[];
   enquiryLabel: string;
@@ -40,9 +40,8 @@ export interface Machine {
 export const MACHINES: Machine[] = [
   {
     id: "awh",
-    tag: "AWH · 160x460 / 250x460 / 350x900",
-    title: "AWH CNC Grinder",
-    models: "160x460 · 250x460 · 350x900",
+    tag: "AWH CNC SERIES",
+    title: "AWH - Angular Wheel Head CNC Grinder",
     summary:
       "2-axis CNC Angular Wheel Head grinder with Hydro-Dynamic Microsphere spindle and 0.001 mm minimum feed for high-volume bearing and auto components.",
     image: IMAGES.awh,
@@ -51,10 +50,9 @@ export const MACHINES: Machine[] = [
       { src: SITE_ASSETS.awhDressing, fallback: SITE_ASSETS.awhMachine },
       { src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.awhMachine },
     ],
-    enquiryLabel: "AWH CNC Grinder (160x460 / 250x460 / 350x900)",
+    enquiryLabel: "AWH - Angular Wheel Head CNC Grinder",
     specs: [
       { label: "Machine type", value: "2-axis CNC Angular Wheel Head Grinder" },
-      { label: "Models", value: "160x460 · 250x460 · 350x900" },
       { label: "Max. grinding diameter", value: "150 – 350 mm" },
       { label: "Distance between centres (ABC)", value: "460 – 900 mm" },
       { label: "Grinding wheel", value: "Ø 600 mm × 100 mm width" },
@@ -86,9 +84,8 @@ export const MACHINES: Machine[] = [
   },
   {
     id: "ig",
-    tag: "IG · 1260 / 1260XL",
-    title: "IG CNC Internal Grinder",
-    models: "1260 · 1260XL",
+    tag: "IG CNC SERIES",
+    title: "IG - Internal Grinding CNC Grinder",
     summary:
       "2-axis CNC Internal Grinder with belt or high-frequency spindle up to 105,000 RPM for ID ranges of 6–120 mm on M & V guideways.",
     image: IMAGES.ig,
@@ -97,10 +94,9 @@ export const MACHINES: Machine[] = [
       { src: SITE_ASSETS.igSpindle, fallback: SITE_ASSETS.igMachine },
       { src: SITE_ASSETS.awhComponent, fallback: SITE_ASSETS.igMachine },
     ],
-    enquiryLabel: "IG CNC Internal Grinder (1260 / 1260XL)",
+    enquiryLabel: "IG - Internal Grinding CNC Grinder",
     specs: [
       { label: "Machine type", value: "2-axis CNC Internal Grinder" },
-      { label: "Models", value: "1260 · 1260XL" },
       { label: "Grinding ID range", value: "6 – 120 mm" },
       { label: "Max. grinding depth", value: "150 mm" },
       { label: "Swing over table", value: "300 mm" },
@@ -131,9 +127,8 @@ export const MACHINES: Machine[] = [
   },
   {
     id: "pwh",
-    tag: "PWH · 200x400",
-    title: "PWH CNC Plain Wheel Head Grinder",
-    models: "PWH 200x400",
+    tag: "PWH CNC SERIES",
+    title: "PWH - Plain Wheel Head CNC Grinder",
     summary:
       "Two-axis CNC plain wheel head grinder with 380 mm grinding length, 180 mm maximum grinding diameter and 0.001 mm minimum incremental feed.",
     image: IMAGES.pwh,
@@ -141,7 +136,7 @@ export const MACHINES: Machine[] = [
       IMAGES.pwh,
       { src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.pwhMachineFallback },
     ],
-    enquiryLabel: "PWH CNC Plain Wheel Head Grinder (200x400)",
+    enquiryLabel: "PWH - Plain Wheel Head CNC Grinder",
     specs: [
       { label: "CNC-controlled axes", value: "2" },
       { label: "Grinding length", value: "380 mm" },
@@ -172,17 +167,24 @@ export const MACHINES: Machine[] = [
   },
   {
     id: "centreless",
-    tag: "CENTRELESS · RGS × SMT",
-    title: "Centreless Grinding Solutions",
-    models: "Through-feed · In-feed",
+    tag: "CENTERLESS & DOUBLE DISC GRINDING",
+    title: "Centerless & Double disc grinding solutions",
     summary:
-      "Through-feed and in-feed centreless grinding solutions, supported by RGS's partnership with SMT (Solitaire Machine Tools Ltd., Vadodara).",
+      "Through-feed and in-feed grinding processes, supported by RGS's partnership with SMT (Solitaire Machine Tools Ltd., Vadodara).",
+    rangeProducts: [
+      "Centerless Grinder 100 mm",
+      "Centerless Grinder 200 mm",
+      "Centerless Grinder 250 mm",
+      "Centerless Grinder 300 mm and 500 mm",
+      "Bocca Malandrone & Sunebo Centerless Grinders",
+      "Double Disc Grinder",
+    ],
     image: IMAGES.centreless,
     gallery: [IMAGES.centreless],
-    enquiryLabel: "Centreless Grinding Solutions",
+    enquiryLabel: "Centerless & Double disc grinding solutions",
     specs: [
       { label: "Partner", value: "SMT – Solitaire Machine Tools Ltd., Vadodara" },
-      { label: "Process", value: "Through-feed & in-feed centreless grinding" },
+      { label: "Process", value: "Through-feed & in-feed grinding" },
       { label: "Sales & application support", value: "RGS, Bengaluru" },
       { label: "Service & spares", value: "RGS engineering team" },
       { label: "Configuration", value: "Selected per component drawing & volume" },
@@ -197,14 +199,12 @@ export const MACHINES: Machine[] = [
       "Auto loaders / feeders",
       "In-process gauging",
       "Automation & conveyor integration",
-      "Annual maintenance contract",
     ],
   },
   {
     id: "recon",
     tag: "RETROFIT · RECONDITIONING",
     title: "Reconditioning & Retrofitting",
-    models: "Siemens 802D · Fanuc",
     summary:
       "Complete mechanical, electrical and electronic rebuild with Siemens 802D / Fanuc CNC retrofit for Studer, MKL Landis, PMT, HMT and Daewoo machines.",
     image: IMAGES.recon,
@@ -244,27 +244,24 @@ export const CATEGORIES = [
     no: "01",
     title: "AWH CNC Series",
     sub: "Angular Wheel Head",
-    models: "160x460 / 250x460 / 350x900",
     image: IMAGES.awh,
   },
   {
     no: "02",
     title: "IG CNC Series",
     sub: "Internal Grinders",
-    models: "1260 & 1260XL",
     image: IMAGES.ig,
   },
   {
     no: "03",
     title: "PWH CNC Series",
     sub: "Plain Wheel Head Grinder",
-    models: "200x400",
     image: IMAGES.pwh,
   },
   {
     no: "04",
-    title: "Centreless Grinding",
-    sub: "Centreless grinding with SMT",
+    title: "Centerless & Double disc grinding solutions",
+    sub: "Through-feed / In-feed",
     models: "Through-feed / In-feed",
     image: IMAGES.centreless,
   },
@@ -331,6 +328,7 @@ export const MILESTONES = [
   { label: "IMTEX 2023", sub: "Bengaluru" },
   { label: "IMTEX 2025", sub: "Bengaluru" },
   { label: "ENGIMACH 2025", sub: "Gandhinagar" },
+  { label: "IMTEX 2027", sub: "Upcoming · Bengaluru" },
 ];
 
 export const CONTACT = {
@@ -357,10 +355,10 @@ export const NAV_GROUPS = [
     label: "Products",
     to: "/products",
     items: [
-      { label: "AWH CNC Series", sub: "160x460 · 250x460 · 350x900", to: "/products/awh" },
-      { label: "IG CNC Series", sub: "1260 · 1260XL", to: "/products/ig" },
-      { label: "PWH CNC Series", sub: "200x400", to: "/products/pwh" },
-      { label: "Centreless Grinding", sub: "RGS allied with SMT", to: "/products/centreless" },
+      { label: "AWH CNC Series", sub: "", to: "/products/awh" },
+      { label: "IG CNC Series", sub: "", to: "/products/ig" },
+      { label: "PWH CNC Series", sub: "", to: "/products/pwh" },
+      { label: "Centerless & Double disc grinding solutions", sub: "RGS allied with SMT", to: "/products/centreless" },
       { label: "View all products", sub: "", to: "/products" },
     ],
   },

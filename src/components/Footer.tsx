@@ -6,9 +6,9 @@ const link = "text-sm text-white/65 hover:text-white transition-colors text-left
 
 const MACH = [
   ["AWH CNC Series", "/products/awh"],
-  ["IG CNC Grinder", "/products/ig"],
-  ["PWH CNC Grinder", "/products/pwh"],
-  ["Centreless Grinding Solutions", "/products/centreless"],
+  ["IG CNC Series", "/products/ig"],
+  ["PWH CNC Series", "/products/pwh"],
+  ["Centerless & Double disc grinding solutions", "/products/centreless"],
 ];
 const SERV = [
   ["Reconditioning & Retrofitting", "/services/reconditioning-retrofitting"],

@@ -153,10 +153,10 @@ export function Automation() {
 
 export function JobProduction() {
   const caps = [
-    ["Internal grinding", "ID range 6–120 mm up to 150 mm depth on IG CNC machines."],
-    ["External & angular grinding", "Ø 150–350 mm components on AWH CNC machines with 0.001 mm minimum feed."],
-    ["PWH plain wheel head grinding", "PWH 200x400 with 380 mm grinding length and up to Ø 180 mm grinding diameter."],
-    ["Process engineering", "Drawing review, fixturing, wheel selection and cycle-time optimisation."],
+    ["IG - Internal Grinding CNC Grinder", "Internal grinding for 6–120 mm ID components and depths up to 150 mm."],
+    ["AWH - Angular Wheel Head CNC Grinder", "External and angular grinding for 150–350 mm components with 0.001 mm minimum feed."],
+    ["PWH - Plain Wheel Head CNC Grinder", "Plain wheel head grinding with 380 mm grinding length and up to 180 mm grinding diameter."],
+    ["Centerless & Double disc grinding solutions", "Through-feed, in-feed centerless grinding and double disc grinding for a range of components."],
   ];
   return (
     <>
@@ -181,9 +181,9 @@ export function JobProduction() {
             </Reveal>
           </div>
           <Reveal delay={0.1}>
-            <div className="relative aspect-[4/3] bg-navy overflow-hidden">
-              <SmartImage image={IMAGES.pwh} alt="PWH plain wheel head CNC grinder" className="w-full h-full object-cover" />
-              <span className="absolute top-0 left-0 h-12 w-12 border-t-2 border-l-2 border-signal" />
+            <div className="grid grid-cols-2 gap-4">
+              <SmartImage image={{ src: SITE_ASSETS.awhComponent, fallback: SITE_ASSETS.igComponent }} alt="Precision-ground components" className="aspect-[3/4] w-full rounded-sm bg-mist object-contain" />
+              <SmartImage image={{ src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.awhComponent }} alt="Precision-ground shafts and components" className="aspect-[3/4] w-full rounded-sm bg-mist object-contain" />
             </div>
           </Reveal>
         </div>

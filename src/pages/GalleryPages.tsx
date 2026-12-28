@@ -9,7 +9,7 @@ import { Link } from "react-router-dom";
 
 const GALLERY = "Gallery";
 
-function Tile({ image, title, sub, i }: { image: ImgSrc; title: string; sub: string; i: number }) {
+function Tile({ image, title, sub, i }: { image: ImgSrc; title: string; sub?: string; i: number }) {
   return (
     <Reveal delay={(i % 3) * 0.07}>
       <figure className="group relative aspect-[4/3] overflow-hidden bg-navy">
@@ -17,7 +17,7 @@ function Tile({ image, title, sub, i }: { image: ImgSrc; title: string; sub: str
         <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/30 to-transparent" />
         <figcaption className="absolute bottom-0 inset-x-0 p-5">
           <p className="font-heading font-bold text-lg text-white">{title}</p>
-          <p className="font-mono text-[11px] text-white/65 mt-1">{sub}</p>
+          {sub && <p className="font-mono text-[11px] text-white/65 mt-1">{sub}</p>}
         </figcaption>
         <span className="absolute bottom-0 left-0 h-[3px] w-0 bg-signal transition-all duration-500 group-hover:w-full" />
       </figure>
@@ -85,6 +85,20 @@ export function Certifications() {
             ))}
           </div>
           <Reveal className="mt-10">
+            <div className="border border-line bg-mist p-6 sm:p-8">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h2 className="font-heading font-bold text-2xl text-navy">ISO 9001 Certificate</h2>
+                  <p className="mt-2 text-sm text-slate-600">View or download the RGS quality management certificate.</p>
+                </div>
+                <a href={SITE_ASSETS.isoCertificate} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center bg-navy px-5 text-sm font-semibold text-white hover:bg-signal transition-colors">
+                  Open certificate
+                </a>
+              </div>
+              <iframe title="ISO 9001 certificate" src={SITE_ASSETS.isoCertificate} className="mt-6 h-[70vh] min-h-[480px] w-full border border-line bg-white" />
+            </div>
+          </Reveal>
+          <Reveal className="mt-10">
             <div className="border border-line p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
               <p className="text-slate-600 max-w-2xl">
                 Certificates, inspection reports and test-grind records are shared on request with your quotation.
@@ -102,8 +116,8 @@ export function Certifications() {
 
 export function ComponentManufacturing() {
   const parts = [
-    { t: "Internal-ground components", s: "Customer-supplied component photo", img: { src: SITE_ASSETS.awhComponent, fallback: SITE_ASSETS.igComponent } },
-    { t: "External-ground components", s: "Customer-supplied component photo", img: { src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.awhComponent } },
+    { t: "Internal-ground components", img: { src: SITE_ASSETS.awhComponent, fallback: SITE_ASSETS.igComponent } },
+    { t: "External-ground components", img: { src: SITE_ASSETS.igComponent, fallback: SITE_ASSETS.awhComponent } },
   ];
   return (
     <>

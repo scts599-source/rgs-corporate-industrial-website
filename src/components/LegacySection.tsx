@@ -3,10 +3,10 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 const PILLARS = [
-  { k: "01", t: "MKL Heritage", d: "Founded by Mr. B. Ramappa, ex-Mysore Kirloskar Ltd., with specialists carrying 10–40 years of grinding experience." },
+  { k: "01", t: "MKL Heritage", d: "Founded by Mr. B. Ramappa, ex-Mysore Kirloskar Ltd., with specialists carrying 54 years of grinding experience." },
   { k: "02", t: "Dedicated After-Sales Support", d: "Our commitment goes beyond machine delivery, with responsive technical assistance, maintenance support, and reliable service to keep your operations running smoothly." },
   { k: "03", t: "Tier-1 Footprint", d: "Trusted by leading automotive and engineering industries, delivering precision-engineered CNC grinding machines." },
-  { k: "04", t: "Centreless Grinding Partnership", d: "RGS is allied with SMT (Solitaire Machine Tools Ltd., Vadodara) for through-feed and in-feed centreless grinding solutions." },
+  { k: "04", t: "Centerless & Double disc grinding solutions", d: "RGS is allied with SMT (Solitaire Machine Tools Ltd., Vadodara) for through-feed and in-feed grinding processes." },
 ];
 
 export default function LegacySection() {
@@ -30,7 +30,7 @@ export default function LegacySection() {
               expertise and precision engineering.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-slate-600">
-              The company is backed by a team of experienced grinding specialists with 10 to 40 years of hands-on
+              The company is backed by a team of experienced grinding specialists with 54 years of hands-on
               experience in machine design, development and manufacturing.
             </p>
             <p className="mt-4 text-[16px] leading-relaxed text-slate-600">
